@@ -18,7 +18,9 @@ This repository serves solely as a storage location for experimental results and
 
 ## Author
 Christian Skou Vendelbjerg
+
 Daniel Grønhøj Lindgreen
+
 Simon Thrane
 
 Master's Thesis Project
