@@ -1,0 +1,11 @@
+Training run times (full run from iter 0 to end, from log timestamps)
+=================================================================
+Run                                           Elapsed
+-----------------------------------------------------------------
+swapaug7size+anchorfull101                20h 14m 13s
+swapaug7size+anchorfull50                 18h 11m 51s
+swapaug7size+anchor101                     12h 46m 8s
+swapaug7size+anchor                       10h 51m 22s
+swapaug7highScale                         10h 15m 51s
+swapaug7                                    7h 50m 0s
+swapaug7n40                                 6h 2m 22s

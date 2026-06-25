@@ -1,0 +1,1026 @@
+[06/01 06:46:07] d2.engine.defaults INFO: Model:
+GeneralizedRCNN(
+  (backbone): FPN(
+    (fpn_lateral2): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral3): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral4): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output4): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral5): Conv2d(2048, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output5): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (top_block): LastLevelMaxPool()
+    (bottom_up): ResNet(
+      (stem): BasicStem(
+        (conv1): Conv2d(
+          3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+      )
+      (res2): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+      )
+      (res3): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            256, 128, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (3): BottleneckBlock(
+          (conv1): Conv2d(
+            512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+      )
+      (res4): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            512, 256, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (3): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (4): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (5): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+      )
+      (res5): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            1024, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+        )
+      )
+    )
+  )
+  (proposal_generator): RPN(
+    (rpn_head): StandardRPNHead(
+      (conv): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+        (activation): ReLU()
+      )
+      (objectness_logits): Conv2d(256, 6, kernel_size=(1, 1), stride=(1, 1))
+      (anchor_deltas): Conv2d(256, 24, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (anchor_generator): DefaultAnchorGenerator(
+      (cell_anchors): BufferList()
+    )
+  )
+  (roi_heads): StandardROIHeads(
+    (box_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(14, 14), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(14, 14), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(14, 14), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(14, 14), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (box_head): FastRCNNConvFCHead(
+      (flatten): Flatten(start_dim=1, end_dim=-1)
+      (fc1): Linear(in_features=50176, out_features=1024, bias=True)
+      (fc_relu1): ReLU()
+      (fc2): Linear(in_features=1024, out_features=1024, bias=True)
+      (fc_relu2): ReLU()
+    )
+    (box_predictor): FastRCNNOutputLayers(
+      (cls_score): Linear(in_features=1024, out_features=20, bias=True)
+      (bbox_pred): Linear(in_features=1024, out_features=76, bias=True)
+    )
+    (mask_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(28, 28), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(28, 28), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(28, 28), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(28, 28), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (mask_head): MaskRCNNConvUpsampleHead(
+      (mask_fcn1): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+        (activation): ReLU()
+      )
+      (mask_fcn2): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+        (activation): ReLU()
+      )
+      (mask_fcn3): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+        (activation): ReLU()
+      )
+      (mask_fcn4): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+        (activation): ReLU()
+      )
+      (deconv): ConvTranspose2d(256, 256, kernel_size=(2, 2), stride=(2, 2))
+      (deconv_relu): ReLU()
+      (predictor): Conv2d(256, 19, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+)
+[06/01 06:46:07] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in training: [ResizeShortestEdge(short_edge_length=(640, 672, 704, 736, 768, 800, 900, 1080), max_size=1920, sample_style='choice'), RandomFlip()]
+[06/01 06:46:07] d2.data.build INFO: Removed 0 images with no usable annotations. 3712 images left.
+[06/01 06:46:07] d2.data.build INFO: Distribution of instances among all 19 categories:
+[36m|   category    | #instances   |   category   | #instances   |   category    | #instances   |
+|:-------------:|:-------------|:------------:|:-------------|:-------------:|:-------------|
+|  rotor-stump  | 11102        |  drone-body  | 3579         |      arm      | 13702        |
+|     guard     | 5845         | DNDN-concept | 463          | landing gear  | 7904         |
+|    horstab    | 1286         |   verstab    | 1790         |     boom      | 871          |
+|     wing      | 1773         |   fuselage   | 1202         | Fixed-wing-.. | 547          |
+|    Shahed     | 543          |    camera    | 459          | DJI-Mavic-Pro | 445          |
+| DJI-Matrice.. | 464          |   DJI-S900   | 464          |   DJI-Spark   | 716          |
+| U842-Sport-.. | 477          |              |              |               |              |
+|     total     | 53632        |              |              |               |              |[0m
+[06/01 06:46:07] d2.data.build INFO: Using training sampler TrainingSampler
+[06/01 06:46:07] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[06/01 06:46:07] d2.data.common INFO: Serializing 3712 elements to byte tensors and concatenating them all ...
+[06/01 06:46:07] d2.data.common INFO: Serialized dataset takes 15.51 MiB
+[06/01 06:46:07] d2.data.build INFO: Making batched data loader with batch_size=16
+[06/01 06:46:15] d2.checkpoint.detection_checkpoint INFO: [DetectionCheckpointer] Loading from detectron2://ImageNetPretrained/MSRA/R-50.pkl ...
+[06/01 06:46:20] d2.checkpoint.c2_model_loading INFO: Renaming Caffe2 weights ......
+[06/01 06:46:20] d2.checkpoint.c2_model_loading INFO: Following weights matched with submodule backbone.bottom_up - Total num: 54
+[06/01 06:46:20] d2.data.build INFO: Removed 0 images with no usable annotations. 3712 images left.
+[06/01 06:46:20] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in training: [ResizeShortestEdge(short_edge_length=(640, 672, 704, 736, 768, 800, 900, 1080), max_size=1920, sample_style='choice'), RandomFlip()]
+[06/01 06:46:20] d2.data.build INFO: Using training sampler TrainingSampler
+[06/01 06:46:20] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[06/01 06:46:20] d2.data.common INFO: Serializing 3712 elements to byte tensors and concatenating them all ...
+[06/01 06:46:20] d2.data.common INFO: Serialized dataset takes 15.51 MiB
+[06/01 06:46:20] d2.data.build INFO: Making batched data loader with batch_size=16
+[06/01 06:46:21] d2.engine.train_loop INFO: Starting training from iteration 0
+[06/01 06:56:56] d2.utils.events INFO:  eta: 11:47:12  iter: 19  total_loss: 2.265  loss_cls: 0.6939  loss_box_reg: 0.01773  loss_mask: 0.6884  loss_rpn_cls: 0.6913  loss_rpn_loc: 0.2113    time: 24.5690  last_time: 14.9758  data_time: 0.3233  last_data_time: 0.3804   lr: 0.0003117  max_mem: 86628M
+[06/01 07:03:26] d2.utils.events INFO:  eta: 11:39:52  iter: 39  total_loss: 1.771  loss_cls: 0.289  loss_box_reg: 0.02143  loss_mask: 0.6732  loss_rpn_cls: 0.598  loss_rpn_loc: 0.1797    time: 21.8759  last_time: 8.0518  data_time: 0.2560  last_data_time: 0.1704   lr: 0.00063138  max_mem: 86628M
+[06/01 07:09:31] d2.utils.events INFO:  eta: 11:32:55  iter: 59  total_loss: 1.43  loss_cls: 0.1899  loss_box_reg: 0.02154  loss_mask: 0.6691  loss_rpn_cls: 0.3615  loss_rpn_loc: 0.1615    time: 20.6349  last_time: 7.9595  data_time: 0.2644  last_data_time: 0.0709   lr: 0.00095106  max_mem: 86628M
+[06/01 07:15:53] d2.utils.events INFO:  eta: 11:57:20  iter: 79  total_loss: 1.425  loss_cls: 0.2925  loss_box_reg: 0.09101  loss_mask: 0.6625  loss_rpn_cls: 0.2065  loss_rpn_loc: 0.157    time: 20.2424  last_time: 19.5231  data_time: 0.2328  last_data_time: 0.1858   lr: 0.0012707  max_mem: 86628M
+[06/01 07:22:39] d2.utils.events INFO:  eta: 12:27:22  iter: 99  total_loss: 1.387  loss_cls: 0.3062  loss_box_reg: 0.1317  loss_mask: 0.651  loss_rpn_cls: 0.1462  loss_rpn_loc: 0.1447    time: 20.2499  last_time: 21.0985  data_time: 0.2715  last_data_time: 0.4654   lr: 0.0015904  max_mem: 86628M
+[06/01 07:30:13] d2.utils.events INFO:  eta: 13:36:36  iter: 119  total_loss: 1.412  loss_cls: 0.3396  loss_box_reg: 0.1917  loss_mask: 0.6379  loss_rpn_cls: 0.09752  loss_rpn_loc: 0.155    time: 20.6685  last_time: 23.4584  data_time: 0.2507  last_data_time: 0.5160   lr: 0.0019101  max_mem: 86628M
+[06/01 07:38:41] d2.utils.events INFO:  eta: 14:31:50  iter: 139  total_loss: 1.494  loss_cls: 0.408  loss_box_reg: 0.2431  loss_mask: 0.6289  loss_rpn_cls: 0.07813  loss_rpn_loc: 0.1417    time: 21.3491  last_time: 33.3874  data_time: 0.2444  last_data_time: 0.1443   lr: 0.0022298  max_mem: 86628M
+[06/01 07:47:57] d2.utils.events INFO:  eta: 14:50:59  iter: 159  total_loss: 1.515  loss_cls: 0.3943  loss_box_reg: 0.2742  loss_mask: 0.6255  loss_rpn_cls: 0.0616  loss_rpn_loc: 0.1394    time: 22.1683  last_time: 15.1797  data_time: 0.2763  last_data_time: 0.0747   lr: 0.0025495  max_mem: 86628M
+[06/01 07:57:30] d2.utils.events INFO:  eta: 15:28:43  iter: 179  total_loss: 1.476  loss_cls: 0.3677  loss_box_reg: 0.3015  loss_mask: 0.6213  loss_rpn_cls: 0.05059  loss_rpn_loc: 0.1378    time: 22.8960  last_time: 12.8868  data_time: 0.2325  last_data_time: 0.1389   lr: 0.0028691  max_mem: 86628M
+[06/01 08:07:16] d2.utils.events INFO:  eta: 16:11:24  iter: 199  total_loss: 1.458  loss_cls: 0.3593  loss_box_reg: 0.3092  loss_mask: 0.6135  loss_rpn_cls: 0.04064  loss_rpn_loc: 0.1361    time: 23.5443  last_time: 14.6606  data_time: 0.3045  last_data_time: 0.4166   lr: 0.0031888  max_mem: 86628M
+[06/01 08:17:57] d2.utils.events INFO:  eta: 16:40:50  iter: 219  total_loss: 1.456  loss_cls: 0.3569  loss_box_reg: 0.3182  loss_mask: 0.599  loss_rpn_cls: 0.0416  loss_rpn_loc: 0.1325    time: 24.3216  last_time: 34.7528  data_time: 0.2931  last_data_time: 0.1511   lr: 0.0035085  max_mem: 86628M
+[06/01 08:27:30] d2.utils.events INFO:  eta: 16:55:54  iter: 239  total_loss: 1.432  loss_cls: 0.3341  loss_box_reg: 0.3425  loss_mask: 0.5858  loss_rpn_cls: 0.03679  loss_rpn_loc: 0.1268    time: 24.6848  last_time: 16.2675  data_time: 0.3390  last_data_time: 0.4005   lr: 0.0038282  max_mem: 86628M
+[06/01 08:37:35] d2.utils.events INFO:  eta: 17:29:21  iter: 259  total_loss: 1.42  loss_cls: 0.3451  loss_box_reg: 0.3523  loss_mask: 0.5623  loss_rpn_cls: 0.03632  loss_rpn_loc: 0.1263    time: 25.1158  last_time: 16.7393  data_time: 0.2690  last_data_time: 0.1912   lr: 0.0041479  max_mem: 86628M
+[06/01 08:47:23] d2.utils.events INFO:  eta: 17:42:37  iter: 279  total_loss: 1.371  loss_cls: 0.3281  loss_box_reg: 0.3419  loss_mask: 0.5364  loss_rpn_cls: 0.02906  loss_rpn_loc: 0.1234    time: 25.4251  last_time: 15.0826  data_time: 0.2216  last_data_time: 0.0503   lr: 0.0044675  max_mem: 86628M
+[06/01 08:57:24] d2.utils.events INFO:  eta: 18:13:47  iter: 299  total_loss: 1.372  loss_cls: 0.3181  loss_box_reg: 0.3658  loss_mask: 0.5159  loss_rpn_cls: 0.03296  loss_rpn_loc: 0.1302    time: 25.7368  last_time: 37.2929  data_time: 0.2482  last_data_time: 0.1400   lr: 0.0047872  max_mem: 86628M
+[06/01 09:09:22] d2.utils.events INFO:  eta: 18:46:15  iter: 319  total_loss: 1.307  loss_cls: 0.3038  loss_box_reg: 0.369  loss_mask: 0.4904  loss_rpn_cls: 0.02507  loss_rpn_loc: 0.1246    time: 26.3750  last_time: 36.1684  data_time: 0.2331  last_data_time: 0.1494   lr: 0.0051069  max_mem: 86628M
+[06/01 09:21:46] d2.utils.events INFO:  eta: 19:37:41  iter: 339  total_loss: 1.285  loss_cls: 0.2831  loss_box_reg: 0.3768  loss_mask: 0.4763  loss_rpn_cls: 0.02468  loss_rpn_loc: 0.1137    time: 27.0160  last_time: 43.3469  data_time: 0.2289  last_data_time: 0.0581   lr: 0.0054266  max_mem: 86628M
+[06/01 09:33:28] d2.utils.events INFO:  eta: 19:56:13  iter: 359  total_loss: 1.272  loss_cls: 0.2865  loss_box_reg: 0.3827  loss_mask: 0.4627  loss_rpn_cls: 0.02501  loss_rpn_loc: 0.1198    time: 27.4660  last_time: 43.4479  data_time: 0.2606  last_data_time: 0.0589   lr: 0.0057463  max_mem: 86628M
+[06/01 09:47:17] d2.utils.events INFO:  eta: 20:18:45  iter: 379  total_loss: 1.272  loss_cls: 0.2932  loss_box_reg: 0.3901  loss_mask: 0.4523  loss_rpn_cls: 0.02415  loss_rpn_loc: 0.1241    time: 28.2076  last_time: 40.8399  data_time: 0.2859  last_data_time: 0.2067   lr: 0.0060659  max_mem: 86628M
+[06/01 10:00:12] d2.utils.events INFO:  eta: 20:35:47  iter: 399  total_loss: 1.241  loss_cls: 0.276  loss_box_reg: 0.3964  loss_mask: 0.4325  loss_rpn_cls: 0.02188  loss_rpn_loc: 0.1129    time: 28.7355  last_time: 47.3657  data_time: 0.2489  last_data_time: 0.2256   lr: 0.0063856  max_mem: 86628M
+[06/01 10:13:02] d2.utils.events INFO:  eta: 20:51:43  iter: 419  total_loss: 1.226  loss_cls: 0.2644  loss_box_reg: 0.3773  loss_mask: 0.43  loss_rpn_cls: 0.02064  loss_rpn_loc: 0.1142    time: 29.2031  last_time: 41.8058  data_time: 0.3103  last_data_time: 0.4782   lr: 0.0067053  max_mem: 86628M
+[06/01 10:25:23] d2.utils.events INFO:  eta: 20:55:40  iter: 439  total_loss: 1.217  loss_cls: 0.2691  loss_box_reg: 0.3798  loss_mask: 0.4224  loss_rpn_cls: 0.02063  loss_rpn_loc: 0.1137    time: 29.5620  last_time: 23.2191  data_time: 0.2519  last_data_time: 0.1883   lr: 0.007025  max_mem: 86628M
+[06/01 10:36:40] d2.utils.events INFO:  eta: 21:02:47  iter: 459  total_loss: 1.191  loss_cls: 0.2617  loss_box_reg: 0.3699  loss_mask: 0.427  loss_rpn_cls: 0.02183  loss_rpn_loc: 0.1163    time: 29.7497  last_time: 20.1074  data_time: 0.2541  last_data_time: 0.4746   lr: 0.0073447  max_mem: 86628M
+[06/01 10:50:00] d2.utils.events INFO:  eta: 20:58:56  iter: 479  total_loss: 1.194  loss_cls: 0.253  loss_box_reg: 0.3829  loss_mask: 0.4141  loss_rpn_cls: 0.01931  loss_rpn_loc: 0.1124    time: 30.1781  last_time: 21.3393  data_time: 0.2342  last_data_time: 0.4411   lr: 0.0076643  max_mem: 86628M
+[06/01 11:02:37] d2.data.build INFO: Distribution of instances among all 19 categories:
+[36m|   category    | #instances   |   category   | #instances   |   category    | #instances   |
+|:-------------:|:-------------|:------------:|:-------------|:-------------:|:-------------|
+|  rotor-stump  | 2741         |  drone-body  | 900          |      arm      | 3362         |
+|     guard     | 1342         | DNDN-concept | 118          | landing gear  | 1941         |
+|    horstab    | 336          |   verstab    | 440          |     boom      | 245          |
+|     wing      | 444          |   fuselage   | 302          | Fixed-wing-.. | 155          |
+|    Shahed     | 121          |    camera    | 141          | DJI-Mavic-Pro | 135          |
+| DJI-Matrice.. | 119          |   DJI-S900   | 119          |   DJI-Spark   | 154          |
+| U842-Sport-.. | 106          |              |              |               |              |
+|     total     | 13221        |              |              |               |              |[0m
+[06/01 11:02:37] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[06/01 11:02:37] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[06/01 11:02:37] d2.data.common INFO: Serializing 928 elements to byte tensors and concatenating them all ...
+[06/01 11:02:37] d2.data.common INFO: Serialized dataset takes 3.80 MiB
+[06/01 11:02:37] d2.evaluation.coco_evaluation INFO: Trying to convert 'drone_val_polygons_clean' to COCO format ...
+[06/01 11:02:37] d2.data.datasets.coco INFO: Converting annotations of dataset 'drone_val_polygons_clean' to COCO format ...)
+[06/01 11:02:37] d2.data.datasets.coco INFO: Converting dataset dicts into COCO format
+[06/01 11:02:37] d2.data.datasets.coco INFO: Conversion finished, #images: 928, #annotations: 13221
+[06/01 11:02:37] d2.data.datasets.coco INFO: Caching COCO format annotations at 'output/maskrcnn/swapaug7size+anchorfull50/inference/drone_val_polygons_clean_coco_format.json' ...
+[06/01 11:02:37] d2.evaluation.evaluator INFO: Start inference on 464 batches
+[06/01 11:02:58] d2.evaluation.evaluator INFO: Inference done 1/464. Dataloading: 0.3100 s/iter. Inference: 18.5219 s/iter. Eval: 1.7450 s/iter. Total: 20.5774 s/iter. ETA=2:38:47
+[06/01 11:03:11] d2.evaluation.evaluator INFO: Inference done 3/464. Dataloading: 0.1064 s/iter. Inference: 9.5994 s/iter. Eval: 1.4153 s/iter. Total: 11.1215 s/iter. ETA=1:25:27
+[06/01 11:03:17] d2.evaluation.evaluator INFO: Inference done 11/464. Dataloading: 0.0022 s/iter. Inference: 0.2395 s/iter. Eval: 0.3871 s/iter. Total: 0.6288 s/iter. ETA=0:04:44
+[06/01 11:03:22] d2.evaluation.evaluator INFO: Inference done 24/464. Dataloading: 0.0023 s/iter. Inference: 0.2475 s/iter. Eval: 0.2167 s/iter. Total: 0.4665 s/iter. ETA=0:03:25
+[06/01 11:03:27] d2.evaluation.evaluator INFO: Inference done 39/464. Dataloading: 0.0028 s/iter. Inference: 0.2399 s/iter. Eval: 0.1753 s/iter. Total: 0.4180 s/iter. ETA=0:02:57
+[06/01 11:03:33] d2.evaluation.evaluator INFO: Inference done 52/464. Dataloading: 0.0029 s/iter. Inference: 0.2357 s/iter. Eval: 0.1741 s/iter. Total: 0.4128 s/iter. ETA=0:02:50
+[06/01 11:03:38] d2.evaluation.evaluator INFO: Inference done 64/464. Dataloading: 0.0031 s/iter. Inference: 0.2361 s/iter. Eval: 0.1755 s/iter. Total: 0.4147 s/iter. ETA=0:02:45
+[06/01 11:03:44] d2.evaluation.evaluator INFO: Inference done 75/464. Dataloading: 0.0031 s/iter. Inference: 0.2388 s/iter. Eval: 0.1945 s/iter. Total: 0.4365 s/iter. ETA=0:02:49
+[06/01 11:03:49] d2.evaluation.evaluator INFO: Inference done 93/464. Dataloading: 0.0032 s/iter. Inference: 0.2210 s/iter. Eval: 0.1821 s/iter. Total: 0.4063 s/iter. ETA=0:02:30
+[06/01 11:03:54] d2.evaluation.evaluator INFO: Inference done 110/464. Dataloading: 0.0032 s/iter. Inference: 0.2107 s/iter. Eval: 0.1752 s/iter. Total: 0.3891 s/iter. ETA=0:02:17
+[06/01 11:03:59] d2.evaluation.evaluator INFO: Inference done 125/464. Dataloading: 0.0032 s/iter. Inference: 0.2033 s/iter. Eval: 0.1758 s/iter. Total: 0.3823 s/iter. ETA=0:02:09
+[06/01 11:04:04] d2.evaluation.evaluator INFO: Inference done 146/464. Dataloading: 0.0032 s/iter. Inference: 0.1893 s/iter. Eval: 0.1689 s/iter. Total: 0.3614 s/iter. ETA=0:01:54
+[06/01 11:04:09] d2.evaluation.evaluator INFO: Inference done 164/464. Dataloading: 0.0032 s/iter. Inference: 0.1829 s/iter. Eval: 0.1666 s/iter. Total: 0.3528 s/iter. ETA=0:01:45
+[06/01 11:04:15] d2.evaluation.evaluator INFO: Inference done 178/464. Dataloading: 0.0032 s/iter. Inference: 0.1788 s/iter. Eval: 0.1729 s/iter. Total: 0.3549 s/iter. ETA=0:01:41
+[06/01 11:04:20] d2.evaluation.evaluator INFO: Inference done 192/464. Dataloading: 0.0032 s/iter. Inference: 0.1727 s/iter. Eval: 0.1795 s/iter. Total: 0.3555 s/iter. ETA=0:01:36
+[06/01 11:04:25] d2.evaluation.evaluator INFO: Inference done 204/464. Dataloading: 0.0032 s/iter. Inference: 0.1676 s/iter. Eval: 0.1887 s/iter. Total: 0.3596 s/iter. ETA=0:01:33
+[06/01 11:04:30] d2.evaluation.evaluator INFO: Inference done 225/464. Dataloading: 0.0032 s/iter. Inference: 0.1638 s/iter. Eval: 0.1828 s/iter. Total: 0.3499 s/iter. ETA=0:01:23
+[06/01 11:04:36] d2.evaluation.evaluator INFO: Inference done 239/464. Dataloading: 0.0032 s/iter. Inference: 0.1608 s/iter. Eval: 0.1901 s/iter. Total: 0.3542 s/iter. ETA=0:01:19
+[06/01 11:04:42] d2.evaluation.evaluator INFO: Inference done 251/464. Dataloading: 0.0032 s/iter. Inference: 0.1571 s/iter. Eval: 0.1992 s/iter. Total: 0.3596 s/iter. ETA=0:01:16
+[06/01 11:04:47] d2.evaluation.evaluator INFO: Inference done 263/464. Dataloading: 0.0033 s/iter. Inference: 0.1551 s/iter. Eval: 0.2040 s/iter. Total: 0.3624 s/iter. ETA=0:01:12
+[06/01 11:04:52] d2.evaluation.evaluator INFO: Inference done 274/464. Dataloading: 0.0033 s/iter. Inference: 0.1526 s/iter. Eval: 0.2114 s/iter. Total: 0.3673 s/iter. ETA=0:01:09
+[06/01 11:04:57] d2.evaluation.evaluator INFO: Inference done 287/464. Dataloading: 0.0033 s/iter. Inference: 0.1498 s/iter. Eval: 0.2159 s/iter. Total: 0.3690 s/iter. ETA=0:01:05
+[06/01 11:05:02] d2.evaluation.evaluator INFO: Inference done 302/464. Dataloading: 0.0033 s/iter. Inference: 0.1468 s/iter. Eval: 0.2173 s/iter. Total: 0.3674 s/iter. ETA=0:00:59
+[06/01 11:05:08] d2.evaluation.evaluator INFO: Inference done 322/464. Dataloading: 0.0033 s/iter. Inference: 0.1432 s/iter. Eval: 0.2149 s/iter. Total: 0.3614 s/iter. ETA=0:00:51
+[06/01 11:05:13] d2.evaluation.evaluator INFO: Inference done 335/464. Dataloading: 0.0033 s/iter. Inference: 0.1407 s/iter. Eval: 0.2191 s/iter. Total: 0.3632 s/iter. ETA=0:00:46
+[06/01 11:05:18] d2.evaluation.evaluator INFO: Inference done 350/464. Dataloading: 0.0033 s/iter. Inference: 0.1386 s/iter. Eval: 0.2203 s/iter. Total: 0.3621 s/iter. ETA=0:00:41
+[06/01 11:05:23] d2.evaluation.evaluator INFO: Inference done 367/464. Dataloading: 0.0033 s/iter. Inference: 0.1376 s/iter. Eval: 0.2182 s/iter. Total: 0.3591 s/iter. ETA=0:00:34
+[06/01 11:05:29] d2.evaluation.evaluator INFO: Inference done 384/464. Dataloading: 0.0033 s/iter. Inference: 0.1392 s/iter. Eval: 0.2161 s/iter. Total: 0.3586 s/iter. ETA=0:00:28
+[06/01 11:05:35] d2.evaluation.evaluator INFO: Inference done 399/464. Dataloading: 0.0033 s/iter. Inference: 0.1391 s/iter. Eval: 0.2166 s/iter. Total: 0.3591 s/iter. ETA=0:00:23
+[06/01 11:05:40] d2.evaluation.evaluator INFO: Inference done 416/464. Dataloading: 0.0033 s/iter. Inference: 0.1374 s/iter. Eval: 0.2159 s/iter. Total: 0.3566 s/iter. ETA=0:00:17
+[06/01 11:05:45] d2.evaluation.evaluator INFO: Inference done 430/464. Dataloading: 0.0033 s/iter. Inference: 0.1360 s/iter. Eval: 0.2173 s/iter. Total: 0.3567 s/iter. ETA=0:00:12
+[06/01 11:05:50] d2.evaluation.evaluator INFO: Inference done 443/464. Dataloading: 0.0033 s/iter. Inference: 0.1365 s/iter. Eval: 0.2183 s/iter. Total: 0.3581 s/iter. ETA=0:00:07
+[06/01 11:05:55] d2.evaluation.evaluator INFO: Inference done 461/464. Dataloading: 0.0033 s/iter. Inference: 0.1361 s/iter. Eval: 0.2165 s/iter. Total: 0.3560 s/iter. ETA=0:00:01
+[06/01 11:05:56] d2.evaluation.evaluator INFO: Total inference time: 0:02:43.081080 (0.355296 s / iter per device, on 2 devices)
+[06/01 11:05:56] d2.evaluation.evaluator INFO: Total inference pure compute time: 0:01:02 (0.136031 s / iter per device, on 2 devices)
+[06/01 11:08:55] d2.evaluation.coco_evaluation INFO: Preparing results for COCO format ...
+[06/01 11:08:55] d2.evaluation.coco_evaluation INFO: Saving results to output/maskrcnn/swapaug7size+anchorfull50/inference/coco_instances_results.json
+[06/01 11:08:55] d2.evaluation.coco_evaluation INFO: Evaluating predictions with unofficial COCO API...
+[06/01 11:08:55] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *bbox*
+[06/01 11:08:56] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.51 seconds.
+[06/01 11:08:56] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 11:08:56] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.07 seconds.
+[06/01 11:08:56] d2.evaluation.coco_evaluation INFO: Evaluation results for bbox: 
+|   AP   |  AP50  |  AP75  |  APs   |  APm   |  APl   |
+|:------:|:------:|:------:|:------:|:------:|:------:|
+| 38.726 | 69.366 | 40.461 | 13.251 | 44.482 | 48.673 |
+[06/01 11:08:56] d2.evaluation.coco_evaluation INFO: Per-category bbox AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 7.890  | drone-body   | 33.981 | arm                | 20.815 |
+| guard               | 46.955 | DNDN-concept | 63.920 | landing gear       | 9.229  |
+| horstab             | 15.470 | verstab      | 21.462 | boom               | 23.222 |
+| wing                | 37.567 | fuselage     | 25.724 | Fixed-wing-concept | 55.849 |
+| Shahed              | 52.107 | camera       | 12.034 | DJI-Mavic-Pro      | 55.697 |
+| DJI-Matrice-600-Pro | 66.836 | DJI-S900     | 72.466 | DJI-Spark          | 49.878 |
+| U842-Sport-Racing   | 64.687 |              |        |                    |        |
+[06/01 11:08:56] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *segm*
+[06/01 11:08:57] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.65 seconds.
+[06/01 11:08:57] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 11:08:57] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.07 seconds.
+[06/01 11:08:57] d2.evaluation.coco_evaluation INFO: Evaluation results for segm: 
+|   AP   |  AP50  |  AP75  |  APs  |  APm   |  APl   |
+|:------:|:------:|:------:|:-----:|:------:|:------:|
+| 17.013 | 45.721 | 11.852 | 3.473 | 20.792 | 37.984 |
+[06/01 11:08:57] d2.evaluation.coco_evaluation INFO: Per-category segm AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 5.389  | drone-body   | 25.800 | arm                | 0.622  |
+| guard               | 9.103  | DNDN-concept | 55.751 | landing gear       | 0.514  |
+| horstab             | 7.986  | verstab      | 7.670  | boom               | 15.991 |
+| wing                | 26.385 | fuselage     | 0.900  | Fixed-wing-concept | 30.573 |
+| Shahed              | 51.846 | camera       | 7.482  | DJI-Mavic-Pro      | 14.230 |
+| DJI-Matrice-600-Pro | 5.132  | DJI-S900     | 5.781  | DJI-Spark          | 38.554 |
+| U842-Sport-Racing   | 13.530 |              |        |                    |        |
+[06/01 11:08:57] d2.engine.defaults INFO: Evaluation results for drone_val_polygons_clean in csv format:
+[06/01 11:08:57] d2.evaluation.testing INFO: copypaste: Task: bbox
+[06/01 11:08:57] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 11:08:57] d2.evaluation.testing INFO: copypaste: 38.7258,69.3657,40.4614,13.2508,44.4824,48.6728
+[06/01 11:08:57] d2.evaluation.testing INFO: copypaste: Task: segm
+[06/01 11:08:57] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 11:08:57] d2.evaluation.testing INFO: copypaste: 17.0126,45.7210,11.8517,3.4727,20.7919,37.9843
+[06/01 11:08:57] d2.utils.events INFO:  eta: 20:59:41  iter: 499  total_loss: 1.153  loss_cls: 0.247  loss_box_reg: 0.3687  loss_mask: 0.3976  loss_rpn_cls: 0.01927  loss_rpn_loc: 0.1117    time: 30.4779  last_time: 10.8841  data_time: 0.2603  last_data_time: 0.6352   lr: 0.007984  max_mem: 86628M
+[06/01 11:21:28] d2.utils.events INFO:  eta: 21:01:30  iter: 519  total_loss: 1.158  loss_cls: 0.2475  loss_box_reg: 0.3776  loss_mask: 0.3943  loss_rpn_cls: 0.01809  loss_rpn_loc: 0.108    time: 30.7497  last_time: 47.7534  data_time: 0.3239  last_data_time: 0.0590   lr: 0.008  max_mem: 86628M
+[06/01 11:33:29] d2.utils.events INFO:  eta: 21:02:25  iter: 539  total_loss: 1.143  loss_cls: 0.235  loss_box_reg: 0.369  loss_mask: 0.3996  loss_rpn_cls: 0.01854  loss_rpn_loc: 0.1107    time: 30.9484  last_time: 43.1062  data_time: 0.2643  last_data_time: 0.0853   lr: 0.008  max_mem: 86628M
+[06/01 11:46:05] d2.utils.events INFO:  eta: 20:59:38  iter: 559  total_loss: 1.143  loss_cls: 0.2406  loss_box_reg: 0.3767  loss_mask: 0.3855  loss_rpn_cls: 0.01637  loss_rpn_loc: 0.1079    time: 31.1924  last_time: 25.7687  data_time: 0.2215  last_data_time: 0.7462   lr: 0.008  max_mem: 86628M
+[06/01 11:58:42] d2.utils.events INFO:  eta: 20:57:26  iter: 579  total_loss: 1.099  loss_cls: 0.2312  loss_box_reg: 0.3742  loss_mask: 0.3748  loss_rpn_cls: 0.01699  loss_rpn_loc: 0.09923    time: 31.4225  last_time: 50.5349  data_time: 0.2910  last_data_time: 0.5997   lr: 0.008  max_mem: 86628M
+[06/01 12:11:02] d2.utils.events INFO:  eta: 20:49:38  iter: 599  total_loss: 1.094  loss_cls: 0.2277  loss_box_reg: 0.3775  loss_mask: 0.368  loss_rpn_cls: 0.01483  loss_rpn_loc: 0.09478    time: 31.6099  last_time: 46.8328  data_time: 0.2473  last_data_time: 0.4754   lr: 0.008  max_mem: 86628M
+[06/01 12:22:14] d2.utils.events INFO:  eta: 20:38:46  iter: 619  total_loss: 1.087  loss_cls: 0.2256  loss_box_reg: 0.3755  loss_mask: 0.3634  loss_rpn_cls: 0.01516  loss_rpn_loc: 0.1052    time: 31.6740  last_time: 23.6283  data_time: 0.2714  last_data_time: 0.0694   lr: 0.008  max_mem: 86628M
+[06/01 12:34:36] d2.utils.events INFO:  eta: 20:31:32  iter: 639  total_loss: 1.099  loss_cls: 0.2197  loss_box_reg: 0.3805  loss_mask: 0.3655  loss_rpn_cls: 0.01576  loss_rpn_loc: 0.1097    time: 31.8439  last_time: 21.7175  data_time: 0.2301  last_data_time: 0.1488   lr: 0.008  max_mem: 86628M
+[06/01 12:48:26] d2.utils.events INFO:  eta: 20:40:11  iter: 659  total_loss: 1.081  loss_cls: 0.2178  loss_box_reg: 0.3708  loss_mask: 0.3705  loss_rpn_cls: 0.01415  loss_rpn_loc: 0.107    time: 32.1382  last_time: 47.8173  data_time: 0.2947  last_data_time: 0.4877   lr: 0.008  max_mem: 86628M
+[06/01 13:00:59] d2.utils.events INFO:  eta: 20:30:45  iter: 679  total_loss: 1.062  loss_cls: 0.2125  loss_box_reg: 0.3752  loss_mask: 0.3539  loss_rpn_cls: 0.01508  loss_rpn_loc: 0.1059    time: 32.3005  last_time: 25.4180  data_time: 0.2499  last_data_time: 0.2948   lr: 0.008  max_mem: 86628M
+[06/01 13:13:49] d2.utils.events INFO:  eta: 20:29:16  iter: 699  total_loss: 1.044  loss_cls: 0.2086  loss_box_reg: 0.3662  loss_mask: 0.3487  loss_rpn_cls: 0.01272  loss_rpn_loc: 0.1031    time: 32.4775  last_time: 53.8826  data_time: 0.2487  last_data_time: 0.0892   lr: 0.008  max_mem: 86628M
+[06/01 13:26:37] d2.utils.events INFO:  eta: 20:32:19  iter: 719  total_loss: 1.028  loss_cls: 0.2036  loss_box_reg: 0.3625  loss_mask: 0.3402  loss_rpn_cls: 0.01332  loss_rpn_loc: 0.09676    time: 32.6426  last_time: 25.4389  data_time: 0.2647  last_data_time: 0.5548   lr: 0.008  max_mem: 86628M
+[06/01 13:38:11] d2.utils.events INFO:  eta: 20:21:01  iter: 739  total_loss: 1.018  loss_cls: 0.2044  loss_box_reg: 0.3676  loss_mask: 0.3292  loss_rpn_cls: 0.0133  loss_rpn_loc: 0.09983    time: 32.6987  last_time: 10.8820  data_time: 0.2820  last_data_time: 0.5285   lr: 0.008  max_mem: 86628M
+[06/01 13:50:45] d2.utils.events INFO:  eta: 20:11:17  iter: 759  total_loss: 1.029  loss_cls: 0.2026  loss_box_reg: 0.3593  loss_mask: 0.3441  loss_rpn_cls: 0.01405  loss_rpn_loc: 0.09911    time: 32.8303  last_time: 7.5658  data_time: 0.2864  last_data_time: 0.1652   lr: 0.008  max_mem: 86628M
+[06/01 14:04:09] d2.utils.events INFO:  eta: 20:03:18  iter: 779  total_loss: 1.027  loss_cls: 0.204  loss_box_reg: 0.3666  loss_mask: 0.338  loss_rpn_cls: 0.01186  loss_rpn_loc: 0.1036    time: 33.0196  last_time: 56.4737  data_time: 0.3311  last_data_time: 0.2338   lr: 0.0008  max_mem: 86628M
+[06/01 14:15:14] d2.utils.events INFO:  eta: 19:50:24  iter: 799  total_loss: 0.9742  loss_cls: 0.1933  loss_box_reg: 0.3452  loss_mask: 0.3307  loss_rpn_cls: 0.01272  loss_rpn_loc: 0.101    time: 33.0258  last_time: 54.3917  data_time: 0.2921  last_data_time: 0.2656   lr: 0.0008  max_mem: 86628M
+[06/01 14:26:49] d2.utils.events INFO:  eta: 19:39:03  iter: 819  total_loss: 0.9691  loss_cls: 0.1926  loss_box_reg: 0.3407  loss_mask: 0.333  loss_rpn_cls: 0.01204  loss_rpn_loc: 0.09172    time: 33.0680  last_time: 24.2113  data_time: 0.2146  last_data_time: 0.1000   lr: 0.0008  max_mem: 86628M
+[06/01 14:41:34] d2.utils.events INFO:  eta: 19:39:01  iter: 839  total_loss: 0.9692  loss_cls: 0.1948  loss_box_reg: 0.3432  loss_mask: 0.3269  loss_rpn_cls: 0.01131  loss_rpn_loc: 0.08482    time: 33.3340  last_time: 52.1282  data_time: 0.2613  last_data_time: 0.3140   lr: 0.0008  max_mem: 86628M
+[06/01 14:55:13] d2.utils.events INFO:  eta: 19:28:51  iter: 859  total_loss: 0.9634  loss_cls: 0.1844  loss_box_reg: 0.3357  loss_mask: 0.33  loss_rpn_cls: 0.01187  loss_rpn_loc: 0.09972    time: 33.5125  last_time: 50.7152  data_time: 0.3163  last_data_time: 0.2479   lr: 0.0008  max_mem: 86628M
+[06/01 15:06:18] d2.utils.events INFO:  eta: 19:16:07  iter: 879  total_loss: 0.9557  loss_cls: 0.1827  loss_box_reg: 0.3278  loss_mask: 0.3281  loss_rpn_cls: 0.01222  loss_rpn_loc: 0.09712    time: 33.5058  last_time: 99.1902  data_time: 0.2725  last_data_time: 0.5967   lr: 0.0008  max_mem: 86628M
+[06/01 15:18:26] d2.utils.events INFO:  eta: 19:04:40  iter: 899  total_loss: 0.9319  loss_cls: 0.1815  loss_box_reg: 0.3306  loss_mask: 0.3176  loss_rpn_cls: 0.01099  loss_rpn_loc: 0.08984    time: 33.5700  last_time: 26.1018  data_time: 0.2038  last_data_time: 0.0915   lr: 0.0008  max_mem: 86628M
+[06/01 15:29:23] d2.utils.events INFO:  eta: 18:52:16  iter: 919  total_loss: 0.9605  loss_cls: 0.1871  loss_box_reg: 0.3373  loss_mask: 0.3315  loss_rpn_cls: 0.01195  loss_rpn_loc: 0.09349    time: 33.5553  last_time: 53.5436  data_time: 0.2426  last_data_time: 0.1289   lr: 0.0008  max_mem: 86628M
+[06/01 15:42:28] d2.utils.events INFO:  eta: 18:42:19  iter: 939  total_loss: 0.94  loss_cls: 0.184  loss_box_reg: 0.3353  loss_mask: 0.3262  loss_rpn_cls: 0.01131  loss_rpn_loc: 0.09026    time: 33.6761  last_time: 7.4475  data_time: 0.2610  last_data_time: 0.0835   lr: 0.0008  max_mem: 86628M
+[06/01 15:53:04] d2.utils.events INFO:  eta: 18:29:24  iter: 959  total_loss: 0.9398  loss_cls: 0.1836  loss_box_reg: 0.329  loss_mask: 0.3248  loss_rpn_cls: 0.01087  loss_rpn_loc: 0.08973    time: 33.6366  last_time: 27.3489  data_time: 0.2635  last_data_time: 0.0515   lr: 0.0008  max_mem: 86628M
+[06/01 16:03:49] d2.utils.events INFO:  eta: 18:14:20  iter: 979  total_loss: 0.9649  loss_cls: 0.1889  loss_box_reg: 0.3362  loss_mask: 0.3285  loss_rpn_cls: 0.01209  loss_rpn_loc: 0.09284    time: 33.6087  last_time: 10.8082  data_time: 0.2081  last_data_time: 0.1052   lr: 0.0008  max_mem: 86628M
+[06/01 16:12:38] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[06/01 16:12:38] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[06/01 16:12:38] d2.data.common INFO: Serializing 928 elements to byte tensors and concatenating them all ...
+[06/01 16:12:38] d2.data.common INFO: Serialized dataset takes 3.80 MiB
+[06/01 16:12:38] d2.evaluation.evaluator INFO: Start inference on 464 batches
+[06/01 16:12:42] d2.evaluation.evaluator INFO: Inference done 11/464. Dataloading: 0.0023 s/iter. Inference: 0.3003 s/iter. Eval: 0.1209 s/iter. Total: 0.4235 s/iter. ETA=0:03:11
+[06/01 16:12:48] d2.evaluation.evaluator INFO: Inference done 33/464. Dataloading: 0.0024 s/iter. Inference: 0.1689 s/iter. Eval: 0.1034 s/iter. Total: 0.2748 s/iter. ETA=0:01:58
+[06/01 16:12:53] d2.evaluation.evaluator INFO: Inference done 52/464. Dataloading: 0.0028 s/iter. Inference: 0.1555 s/iter. Eval: 0.1144 s/iter. Total: 0.2728 s/iter. ETA=0:01:52
+[06/01 16:12:58] d2.evaluation.evaluator INFO: Inference done 70/464. Dataloading: 0.0029 s/iter. Inference: 0.1512 s/iter. Eval: 0.1236 s/iter. Total: 0.2777 s/iter. ETA=0:01:49
+[06/01 16:13:03] d2.evaluation.evaluator INFO: Inference done 84/464. Dataloading: 0.0029 s/iter. Inference: 0.1458 s/iter. Eval: 0.1435 s/iter. Total: 0.2922 s/iter. ETA=0:01:51
+[06/01 16:13:08] d2.evaluation.evaluator INFO: Inference done 99/464. Dataloading: 0.0029 s/iter. Inference: 0.1400 s/iter. Eval: 0.1577 s/iter. Total: 0.3006 s/iter. ETA=0:01:49
+[06/01 16:13:13] d2.evaluation.evaluator INFO: Inference done 117/464. Dataloading: 0.0029 s/iter. Inference: 0.1440 s/iter. Eval: 0.1512 s/iter. Total: 0.2982 s/iter. ETA=0:01:43
+[06/01 16:13:18] d2.evaluation.evaluator INFO: Inference done 138/464. Dataloading: 0.0030 s/iter. Inference: 0.1366 s/iter. Eval: 0.1501 s/iter. Total: 0.2898 s/iter. ETA=0:01:34
+[06/01 16:13:24] d2.evaluation.evaluator INFO: Inference done 152/464. Dataloading: 0.0030 s/iter. Inference: 0.1323 s/iter. Eval: 0.1624 s/iter. Total: 0.2977 s/iter. ETA=0:01:32
+[06/01 16:13:29] d2.evaluation.evaluator INFO: Inference done 171/464. Dataloading: 0.0030 s/iter. Inference: 0.1293 s/iter. Eval: 0.1623 s/iter. Total: 0.2946 s/iter. ETA=0:01:26
+[06/01 16:13:34] d2.evaluation.evaluator INFO: Inference done 180/464. Dataloading: 0.0030 s/iter. Inference: 0.1280 s/iter. Eval: 0.1797 s/iter. Total: 0.3107 s/iter. ETA=0:01:28
+[06/01 16:13:39] d2.evaluation.evaluator INFO: Inference done 191/464. Dataloading: 0.0030 s/iter. Inference: 0.1264 s/iter. Eval: 0.1899 s/iter. Total: 0.3194 s/iter. ETA=0:01:27
+[06/01 16:13:44] d2.evaluation.evaluator INFO: Inference done 208/464. Dataloading: 0.0030 s/iter. Inference: 0.1261 s/iter. Eval: 0.1887 s/iter. Total: 0.3179 s/iter. ETA=0:01:21
+[06/01 16:13:50] d2.evaluation.evaluator INFO: Inference done 232/464. Dataloading: 0.0030 s/iter. Inference: 0.1232 s/iter. Eval: 0.1820 s/iter. Total: 0.3082 s/iter. ETA=0:01:11
+[06/01 16:13:55] d2.evaluation.evaluator INFO: Inference done 243/464. Dataloading: 0.0030 s/iter. Inference: 0.1214 s/iter. Eval: 0.1911 s/iter. Total: 0.3155 s/iter. ETA=0:01:09
+[06/01 16:14:00] d2.evaluation.evaluator INFO: Inference done 258/464. Dataloading: 0.0030 s/iter. Inference: 0.1189 s/iter. Eval: 0.1950 s/iter. Total: 0.3169 s/iter. ETA=0:01:05
+[06/01 16:14:05] d2.evaluation.evaluator INFO: Inference done 278/464. Dataloading: 0.0030 s/iter. Inference: 0.1159 s/iter. Eval: 0.1933 s/iter. Total: 0.3122 s/iter. ETA=0:00:58
+[06/01 16:14:11] d2.evaluation.evaluator INFO: Inference done 292/464. Dataloading: 0.0030 s/iter. Inference: 0.1147 s/iter. Eval: 0.1989 s/iter. Total: 0.3167 s/iter. ETA=0:00:54
+[06/01 16:14:16] d2.evaluation.evaluator INFO: Inference done 306/464. Dataloading: 0.0030 s/iter. Inference: 0.1144 s/iter. Eval: 0.2030 s/iter. Total: 0.3204 s/iter. ETA=0:00:50
+[06/01 16:14:22] d2.evaluation.evaluator INFO: Inference done 319/464. Dataloading: 0.0030 s/iter. Inference: 0.1134 s/iter. Eval: 0.2074 s/iter. Total: 0.3239 s/iter. ETA=0:00:46
+[06/01 16:14:27] d2.evaluation.evaluator INFO: Inference done 333/464. Dataloading: 0.0030 s/iter. Inference: 0.1120 s/iter. Eval: 0.2115 s/iter. Total: 0.3265 s/iter. ETA=0:00:42
+[06/01 16:14:32] d2.evaluation.evaluator INFO: Inference done 347/464. Dataloading: 0.0031 s/iter. Inference: 0.1107 s/iter. Eval: 0.2147 s/iter. Total: 0.3286 s/iter. ETA=0:00:38
+[06/01 16:14:37] d2.evaluation.evaluator INFO: Inference done 361/464. Dataloading: 0.0031 s/iter. Inference: 0.1100 s/iter. Eval: 0.2167 s/iter. Total: 0.3299 s/iter. ETA=0:00:33
+[06/01 16:14:43] d2.evaluation.evaluator INFO: Inference done 370/464. Dataloading: 0.0030 s/iter. Inference: 0.1098 s/iter. Eval: 0.2233 s/iter. Total: 0.3362 s/iter. ETA=0:00:31
+[06/01 16:14:48] d2.evaluation.evaluator INFO: Inference done 381/464. Dataloading: 0.0030 s/iter. Inference: 0.1096 s/iter. Eval: 0.2284 s/iter. Total: 0.3411 s/iter. ETA=0:00:28
+[06/01 16:14:54] d2.evaluation.evaluator INFO: Inference done 390/464. Dataloading: 0.0030 s/iter. Inference: 0.1094 s/iter. Eval: 0.2350 s/iter. Total: 0.3475 s/iter. ETA=0:00:25
+[06/01 16:15:00] d2.evaluation.evaluator INFO: Inference done 400/464. Dataloading: 0.0030 s/iter. Inference: 0.1089 s/iter. Eval: 0.2417 s/iter. Total: 0.3537 s/iter. ETA=0:00:22
+[06/01 16:15:05] d2.evaluation.evaluator INFO: Inference done 418/464. Dataloading: 0.0030 s/iter. Inference: 0.1095 s/iter. Eval: 0.2380 s/iter. Total: 0.3505 s/iter. ETA=0:00:16
+[06/01 16:15:10] d2.evaluation.evaluator INFO: Inference done 439/464. Dataloading: 0.0030 s/iter. Inference: 0.1102 s/iter. Eval: 0.2319 s/iter. Total: 0.3451 s/iter. ETA=0:00:08
+[06/01 16:15:15] d2.evaluation.evaluator INFO: Inference done 449/464. Dataloading: 0.0030 s/iter. Inference: 0.1099 s/iter. Eval: 0.2361 s/iter. Total: 0.3491 s/iter. ETA=0:00:05
+[06/01 16:15:20] d2.evaluation.evaluator INFO: Total inference time: 0:02:40.052177 (0.348698 s / iter per device, on 2 devices)
+[06/01 16:15:20] d2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:50 (0.109659 s / iter per device, on 2 devices)
+[06/01 16:17:02] d2.evaluation.coco_evaluation INFO: Preparing results for COCO format ...
+[06/01 16:17:02] d2.evaluation.coco_evaluation INFO: Saving results to output/maskrcnn/swapaug7size+anchorfull50/inference/coco_instances_results.json
+[06/01 16:17:02] d2.evaluation.coco_evaluation INFO: Evaluating predictions with unofficial COCO API...
+[06/01 16:17:02] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *bbox*
+[06/01 16:17:03] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.61 seconds.
+[06/01 16:17:03] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 16:17:03] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.07 seconds.
+[06/01 16:17:03] d2.evaluation.coco_evaluation INFO: Evaluation results for bbox: 
+|   AP   |  AP50  |  AP75  |  APs   |  APm   |  APl   |
+|:------:|:------:|:------:|:------:|:------:|:------:|
+| 55.168 | 80.980 | 61.928 | 24.707 | 65.858 | 66.987 |
+[06/01 16:17:03] d2.evaluation.coco_evaluation INFO: Per-category bbox AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 20.229 | drone-body   | 48.194 | arm                | 39.543 |
+| guard               | 60.073 | DNDN-concept | 81.743 | landing gear       | 22.919 |
+| horstab             | 31.473 | verstab      | 42.145 | boom               | 44.960 |
+| wing                | 62.197 | fuselage     | 45.301 | Fixed-wing-concept | 68.186 |
+| Shahed              | 69.695 | camera       | 28.367 | DJI-Mavic-Pro      | 76.103 |
+| DJI-Matrice-600-Pro | 78.609 | DJI-S900     | 84.476 | DJI-Spark          | 64.102 |
+| U842-Sport-Racing   | 79.877 |              |        |                    |        |
+[06/01 16:17:04] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *segm*
+[06/01 16:17:04] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.64 seconds.
+[06/01 16:17:04] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 16:17:04] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.07 seconds.
+[06/01 16:17:04] d2.evaluation.coco_evaluation INFO: Evaluation results for segm: 
+|   AP   |  AP50  |  AP75  |  APs  |  APm   |  APl   |
+|:------:|:------:|:------:|:-----:|:------:|:------:|
+| 26.849 | 64.247 | 21.924 | 8.982 | 35.424 | 54.097 |
+[06/01 16:17:04] d2.evaluation.coco_evaluation INFO: Per-category segm AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 14.205 | drone-body   | 35.662 | arm                | 5.114  |
+| guard               | 16.355 | DNDN-concept | 66.725 | landing gear       | 3.530  |
+| horstab             | 17.713 | verstab      | 19.639 | boom               | 28.504 |
+| wing                | 44.915 | fuselage     | 13.313 | Fixed-wing-concept | 37.962 |
+| Shahed              | 61.591 | camera       | 23.462 | DJI-Mavic-Pro      | 26.761 |
+| DJI-Matrice-600-Pro | 7.985  | DJI-S900     | 12.542 | DJI-Spark          | 48.471 |
+| U842-Sport-Racing   | 25.685 |              |        |                    |        |
+[06/01 16:17:04] d2.engine.defaults INFO: Evaluation results for drone_val_polygons_clean in csv format:
+[06/01 16:17:04] d2.evaluation.testing INFO: copypaste: Task: bbox
+[06/01 16:17:04] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 16:17:04] d2.evaluation.testing INFO: copypaste: 55.1680,80.9796,61.9284,24.7066,65.8582,66.9867
+[06/01 16:17:04] d2.evaluation.testing INFO: copypaste: Task: segm
+[06/01 16:17:04] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 16:17:04] d2.evaluation.testing INFO: copypaste: 26.8493,64.2473,21.9242,8.9818,35.4245,54.0971
+[06/01 16:17:04] d2.utils.events INFO:  eta: 17:56:13  iter: 999  total_loss: 0.9403  loss_cls: 0.1852  loss_box_reg: 0.3362  loss_mask: 0.3246  loss_rpn_cls: 0.0119  loss_rpn_loc: 0.09631    time: 33.4619  last_time: 10.5917  data_time: 0.2672  last_data_time: 0.2551   lr: 0.0008  max_mem: 86628M
+[06/01 16:28:41] d2.utils.events INFO:  eta: 17:55:59  iter: 1019  total_loss: 0.9544  loss_cls: 0.1818  loss_box_reg: 0.334  loss_mask: 0.3238  loss_rpn_cls: 0.01211  loss_rpn_loc: 0.0912    time: 33.4888  last_time: 55.2005  data_time: 0.2201  last_data_time: 0.2473   lr: 0.0008  max_mem: 86628M
+[06/01 16:40:07] d2.utils.events INFO:  eta: 17:58:46  iter: 1039  total_loss: 0.9275  loss_cls: 0.1795  loss_box_reg: 0.3254  loss_mask: 0.3215  loss_rpn_cls: 0.01221  loss_rpn_loc: 0.08677    time: 33.5048  last_time: 51.4006  data_time: 0.3113  last_data_time: 0.2919   lr: 8e-05  max_mem: 86628M
+[06/01 16:49:00] d2.utils.events INFO:  eta: 17:51:34  iter: 1059  total_loss: 0.9443  loss_cls: 0.1787  loss_box_reg: 0.3292  loss_mask: 0.3258  loss_rpn_cls: 0.0116  loss_rpn_loc: 0.09161    time: 33.3744  last_time: 50.4650  data_time: 0.3028  last_data_time: 0.1581   lr: 8e-05  max_mem: 86628M
+[06/01 16:59:11] d2.utils.events INFO:  eta: 17:49:37  iter: 1079  total_loss: 0.9381  loss_cls: 0.1838  loss_box_reg: 0.3285  loss_mask: 0.3231  loss_rpn_cls: 0.01155  loss_rpn_loc: 0.09553    time: 33.3225  last_time: 7.4241  data_time: 0.2534  last_data_time: 0.0648   lr: 8e-05  max_mem: 86628M
+[06/01 17:07:57] d2.utils.events INFO:  eta: 17:53:13  iter: 1099  total_loss: 0.939  loss_cls: 0.1835  loss_box_reg: 0.3295  loss_mask: 0.3223  loss_rpn_cls: 0.01056  loss_rpn_loc: 0.09268    time: 33.1946  last_time: 25.5272  data_time: 0.2350  last_data_time: 0.2454   lr: 8e-05  max_mem: 86628M
+[06/01 17:14:15] d2.utils.events INFO:  eta: 17:46:11  iter: 1119  total_loss: 0.9466  loss_cls: 0.1829  loss_box_reg: 0.3278  loss_mask: 0.3246  loss_rpn_cls: 0.01084  loss_rpn_loc: 0.09183    time: 32.9388  last_time: 64.3640  data_time: 0.2483  last_data_time: 0.5144   lr: 8e-05  max_mem: 86628M
+[06/01 17:23:41] d2.utils.events INFO:  eta: 17:41:59  iter: 1139  total_loss: 0.9151  loss_cls: 0.1808  loss_box_reg: 0.3235  loss_mask: 0.3144  loss_rpn_cls: 0.01179  loss_rpn_loc: 0.08421    time: 32.8571  last_time: 10.3273  data_time: 0.2264  last_data_time: 0.0338   lr: 8e-05  max_mem: 86628M
+[06/01 17:32:21] d2.utils.events INFO:  eta: 17:42:59  iter: 1159  total_loss: 0.919  loss_cls: 0.1781  loss_box_reg: 0.3203  loss_mask: 0.3238  loss_rpn_cls: 0.0115  loss_rpn_loc: 0.08817    time: 32.7388  last_time: 54.1050  data_time: 0.2558  last_data_time: 0.0722   lr: 8e-05  max_mem: 86628M
+[06/01 17:40:17] d2.utils.events INFO:  eta: 17:37:56  iter: 1179  total_loss: 0.9246  loss_cls: 0.1759  loss_box_reg: 0.322  loss_mask: 0.3245  loss_rpn_cls: 0.01034  loss_rpn_loc: 0.0945    time: 32.5874  last_time: 11.0578  data_time: 0.2720  last_data_time: 0.4751   lr: 8e-05  max_mem: 86628M
+[06/01 17:48:56] d2.utils.events INFO:  eta: 17:35:18  iter: 1199  total_loss: 0.9323  loss_cls: 0.1836  loss_box_reg: 0.3255  loss_mask: 0.3253  loss_rpn_cls: 0.01176  loss_rpn_loc: 0.08818    time: 32.4760  last_time: 53.9001  data_time: 0.2720  last_data_time: 0.0514   lr: 8e-05  max_mem: 86628M
+[06/01 17:55:14] d2.utils.events INFO:  eta: 17:23:43  iter: 1219  total_loss: 0.9467  loss_cls: 0.1835  loss_box_reg: 0.3346  loss_mask: 0.3251  loss_rpn_cls: 0.01093  loss_rpn_loc: 0.09797    time: 32.2529  last_time: 10.8674  data_time: 0.2803  last_data_time: 0.5221   lr: 8e-05  max_mem: 86628M
+[06/01 18:04:29] d2.utils.events INFO:  eta: 17:18:17  iter: 1239  total_loss: 0.9337  loss_cls: 0.181  loss_box_reg: 0.328  loss_mask: 0.3189  loss_rpn_cls: 0.01185  loss_rpn_loc: 0.09257    time: 32.1804  last_time: 10.2121  data_time: 0.2367  last_data_time: 0.2870   lr: 8e-05  max_mem: 86628M
+[06/01 18:12:17] d2.utils.events INFO:  eta: 17:14:18  iter: 1259  total_loss: 0.9183  loss_cls: 0.1786  loss_box_reg: 0.3243  loss_mask: 0.3189  loss_rpn_cls: 0.01134  loss_rpn_loc: 0.08482    time: 32.0410  last_time: 10.5865  data_time: 0.2789  last_data_time: 0.1682   lr: 8e-05  max_mem: 86628M
+[06/01 18:18:52] d2.utils.events INFO:  eta: 16:53:16  iter: 1279  total_loss: 0.912  loss_cls: 0.1785  loss_box_reg: 0.3197  loss_mask: 0.3221  loss_rpn_cls: 0.01223  loss_rpn_loc: 0.08852    time: 31.8488  last_time: 58.4575  data_time: 0.2303  last_data_time: 0.2023   lr: 8e-05  max_mem: 86628M
+[06/01 18:27:01] d2.utils.events INFO:  eta: 16:49:05  iter: 1299  total_loss: 0.9378  loss_cls: 0.1815  loss_box_reg: 0.3238  loss_mask: 0.3265  loss_rpn_cls: 0.01174  loss_rpn_loc: 0.09247    time: 31.7341  last_time: 49.3456  data_time: 0.2646  last_data_time: 0.5121   lr: 8e-05  max_mem: 86628M
+[06/01 18:32:10] d2.utils.events INFO:  eta: 16:04:48  iter: 1319  total_loss: 0.9302  loss_cls: 0.1787  loss_box_reg: 0.3209  loss_mask: 0.3237  loss_rpn_cls: 0.01181  loss_rpn_loc: 0.08613    time: 31.4875  last_time: 10.0285  data_time: 0.2548  last_data_time: 0.1550   lr: 8e-05  max_mem: 86628M
+[06/01 18:37:08] d2.utils.events INFO:  eta: 13:41:27  iter: 1339  total_loss: 0.9302  loss_cls: 0.1803  loss_box_reg: 0.3246  loss_mask: 0.3224  loss_rpn_cls: 0.01201  loss_rpn_loc: 0.09034    time: 31.2397  last_time: 25.5371  data_time: 0.3073  last_data_time: 0.4339   lr: 8e-05  max_mem: 86628M
+[06/01 18:43:21] d2.utils.events INFO:  eta: 11:49:23  iter: 1359  total_loss: 0.9226  loss_cls: 0.1807  loss_box_reg: 0.3229  loss_mask: 0.3161  loss_rpn_cls: 0.01154  loss_rpn_loc: 0.09361    time: 31.0537  last_time: 10.8223  data_time: 0.2949  last_data_time: 0.4891   lr: 8e-05  max_mem: 86628M
+[06/01 18:50:00] d2.utils.events INFO:  eta: 11:28:03  iter: 1379  total_loss: 0.9265  loss_cls: 0.1788  loss_box_reg: 0.3246  loss_mask: 0.3245  loss_rpn_cls: 0.01171  loss_rpn_loc: 0.08409    time: 30.8929  last_time: 10.3706  data_time: 0.2952  last_data_time: 0.0533   lr: 8e-05  max_mem: 86628M
+[06/01 18:59:30] d2.utils.events INFO:  eta: 11:11:34  iter: 1399  total_loss: 0.9373  loss_cls: 0.179  loss_box_reg: 0.3273  loss_mask: 0.3169  loss_rpn_cls: 0.01237  loss_rpn_loc: 0.09862    time: 30.8585  last_time: 10.6940  data_time: 0.2964  last_data_time: 0.4685   lr: 8e-05  max_mem: 86628M
+[06/01 19:04:32] d2.utils.events INFO:  eta: 10:46:50  iter: 1419  total_loss: 0.93  loss_cls: 0.178  loss_box_reg: 0.3248  loss_mask: 0.3237  loss_rpn_cls: 0.01208  loss_rpn_loc: 0.09283    time: 30.6363  last_time: 23.4494  data_time: 0.2217  last_data_time: 0.1489   lr: 8e-05  max_mem: 86628M
+[06/01 19:10:45] d2.utils.events INFO:  eta: 10:28:14  iter: 1439  total_loss: 0.921  loss_cls: 0.1817  loss_box_reg: 0.3271  loss_mask: 0.3231  loss_rpn_cls: 0.01175  loss_rpn_loc: 0.09504    time: 30.4697  last_time: 10.4874  data_time: 0.2742  last_data_time: 0.4662   lr: 8e-05  max_mem: 86628M
+[06/01 19:17:41] d2.utils.events INFO:  eta: 10:15:42  iter: 1459  total_loss: 0.9358  loss_cls: 0.1793  loss_box_reg: 0.3277  loss_mask: 0.3213  loss_rpn_cls: 0.01119  loss_rpn_loc: 0.08711    time: 30.3365  last_time: 26.1351  data_time: 0.2022  last_data_time: 0.2392   lr: 8e-05  max_mem: 86628M
+[06/01 19:22:16] d2.utils.events INFO:  eta: 10:04:08  iter: 1479  total_loss: 0.935  loss_cls: 0.1756  loss_box_reg: 0.3251  loss_mask: 0.3259  loss_rpn_cls: 0.01129  loss_rpn_loc: 0.09837    time: 30.1123  last_time: 10.7811  data_time: 0.2236  last_data_time: 0.5639   lr: 8e-05  max_mem: 86628M
+[06/01 19:27:55] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[06/01 19:27:55] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[06/01 19:27:55] d2.data.common INFO: Serializing 928 elements to byte tensors and concatenating them all ...
+[06/01 19:27:55] d2.data.common INFO: Serialized dataset takes 3.80 MiB
+[06/01 19:27:55] d2.evaluation.evaluator INFO: Start inference on 464 batches
+[06/01 19:28:00] d2.evaluation.evaluator INFO: Inference done 11/464. Dataloading: 0.0019 s/iter. Inference: 0.1211 s/iter. Eval: 0.2759 s/iter. Total: 0.3989 s/iter. ETA=0:03:00
+[06/01 19:28:05] d2.evaluation.evaluator INFO: Inference done 35/464. Dataloading: 0.0025 s/iter. Inference: 0.1140 s/iter. Eval: 0.1328 s/iter. Total: 0.2494 s/iter. ETA=0:01:46
+[06/01 19:28:11] d2.evaluation.evaluator INFO: Inference done 53/464. Dataloading: 0.0027 s/iter. Inference: 0.1214 s/iter. Eval: 0.1398 s/iter. Total: 0.2639 s/iter. ETA=0:01:48
+[06/01 19:28:16] d2.evaluation.evaluator INFO: Inference done 71/464. Dataloading: 0.0027 s/iter. Inference: 0.1255 s/iter. Eval: 0.1431 s/iter. Total: 0.2714 s/iter. ETA=0:01:46
+[06/01 19:28:21] d2.evaluation.evaluator INFO: Inference done 84/464. Dataloading: 0.0028 s/iter. Inference: 0.1247 s/iter. Eval: 0.1629 s/iter. Total: 0.2904 s/iter. ETA=0:01:50
+[06/01 19:28:26] d2.evaluation.evaluator INFO: Inference done 97/464. Dataloading: 0.0028 s/iter. Inference: 0.1223 s/iter. Eval: 0.1791 s/iter. Total: 0.3042 s/iter. ETA=0:01:51
+[06/01 19:28:32] d2.evaluation.evaluator INFO: Inference done 119/464. Dataloading: 0.0028 s/iter. Inference: 0.1210 s/iter. Eval: 0.1714 s/iter. Total: 0.2952 s/iter. ETA=0:01:41
+[06/01 19:28:37] d2.evaluation.evaluator INFO: Inference done 135/464. Dataloading: 0.0028 s/iter. Inference: 0.1174 s/iter. Eval: 0.1789 s/iter. Total: 0.2992 s/iter. ETA=0:01:38
+[06/01 19:28:42] d2.evaluation.evaluator INFO: Inference done 149/464. Dataloading: 0.0028 s/iter. Inference: 0.1147 s/iter. Eval: 0.1875 s/iter. Total: 0.3050 s/iter. ETA=0:01:36
+[06/01 19:28:47] d2.evaluation.evaluator INFO: Inference done 156/464. Dataloading: 0.0028 s/iter. Inference: 0.1136 s/iter. Eval: 0.2089 s/iter. Total: 0.3254 s/iter. ETA=0:01:40
+[06/01 19:28:52] d2.evaluation.evaluator INFO: Inference done 170/464. Dataloading: 0.0028 s/iter. Inference: 0.1127 s/iter. Eval: 0.2144 s/iter. Total: 0.3299 s/iter. ETA=0:01:36
+[06/01 19:28:58] d2.evaluation.evaluator INFO: Inference done 180/464. Dataloading: 0.0028 s/iter. Inference: 0.1117 s/iter. Eval: 0.2280 s/iter. Total: 0.3426 s/iter. ETA=0:01:37
+[06/01 19:29:03] d2.evaluation.evaluator INFO: Inference done 191/464. Dataloading: 0.0028 s/iter. Inference: 0.1108 s/iter. Eval: 0.2359 s/iter. Total: 0.3497 s/iter. ETA=0:01:35
+[06/01 19:29:09] d2.evaluation.evaluator INFO: Inference done 205/464. Dataloading: 0.0028 s/iter. Inference: 0.1098 s/iter. Eval: 0.2405 s/iter. Total: 0.3532 s/iter. ETA=0:01:31
+[06/01 19:29:14] d2.evaluation.evaluator INFO: Inference done 231/464. Dataloading: 0.0029 s/iter. Inference: 0.1078 s/iter. Eval: 0.2242 s/iter. Total: 0.3349 s/iter. ETA=0:01:18
+[06/01 19:29:19] d2.evaluation.evaluator INFO: Inference done 240/464. Dataloading: 0.0029 s/iter. Inference: 0.1067 s/iter. Eval: 0.2341 s/iter. Total: 0.3437 s/iter. ETA=0:01:16
+[06/01 19:29:24] d2.evaluation.evaluator INFO: Inference done 250/464. Dataloading: 0.0029 s/iter. Inference: 0.1058 s/iter. Eval: 0.2427 s/iter. Total: 0.3514 s/iter. ETA=0:01:15
+[06/01 19:29:29] d2.evaluation.evaluator INFO: Inference done 270/464. Dataloading: 0.0029 s/iter. Inference: 0.1061 s/iter. Eval: 0.2351 s/iter. Total: 0.3442 s/iter. ETA=0:01:06
+[06/01 19:29:35] d2.evaluation.evaluator INFO: Inference done 287/464. Dataloading: 0.0029 s/iter. Inference: 0.1043 s/iter. Eval: 0.2357 s/iter. Total: 0.3429 s/iter. ETA=0:01:00
+[06/01 19:29:40] d2.evaluation.evaluator INFO: Inference done 304/464. Dataloading: 0.0029 s/iter. Inference: 0.1036 s/iter. Eval: 0.2351 s/iter. Total: 0.3417 s/iter. ETA=0:00:54
+[06/01 19:29:46] d2.evaluation.evaluator INFO: Inference done 318/464. Dataloading: 0.0029 s/iter. Inference: 0.1024 s/iter. Eval: 0.2396 s/iter. Total: 0.3449 s/iter. ETA=0:00:50
+[06/01 19:29:51] d2.evaluation.evaluator INFO: Inference done 332/464. Dataloading: 0.0029 s/iter. Inference: 0.1013 s/iter. Eval: 0.2418 s/iter. Total: 0.3461 s/iter. ETA=0:00:45
+[06/01 19:29:56] d2.evaluation.evaluator INFO: Inference done 351/464. Dataloading: 0.0029 s/iter. Inference: 0.1003 s/iter. Eval: 0.2387 s/iter. Total: 0.3419 s/iter. ETA=0:00:38
+[06/01 19:30:02] d2.evaluation.evaluator INFO: Inference done 364/464. Dataloading: 0.0029 s/iter. Inference: 0.1000 s/iter. Eval: 0.2424 s/iter. Total: 0.3454 s/iter. ETA=0:00:34
+[06/01 19:30:07] d2.evaluation.evaluator INFO: Inference done 375/464. Dataloading: 0.0029 s/iter. Inference: 0.0998 s/iter. Eval: 0.2461 s/iter. Total: 0.3488 s/iter. ETA=0:00:31
+[06/01 19:30:12] d2.evaluation.evaluator INFO: Inference done 385/464. Dataloading: 0.0029 s/iter. Inference: 0.0997 s/iter. Eval: 0.2501 s/iter. Total: 0.3528 s/iter. ETA=0:00:27
+[06/01 19:30:18] d2.evaluation.evaluator INFO: Inference done 395/464. Dataloading: 0.0029 s/iter. Inference: 0.0996 s/iter. Eval: 0.2554 s/iter. Total: 0.3579 s/iter. ETA=0:00:24
+[06/01 19:30:23] d2.evaluation.evaluator INFO: Inference done 402/464. Dataloading: 0.0029 s/iter. Inference: 0.0994 s/iter. Eval: 0.2625 s/iter. Total: 0.3649 s/iter. ETA=0:00:22
+[06/01 19:30:28] d2.evaluation.evaluator INFO: Inference done 415/464. Dataloading: 0.0029 s/iter. Inference: 0.0999 s/iter. Eval: 0.2635 s/iter. Total: 0.3665 s/iter. ETA=0:00:17
+[06/01 19:30:33] d2.evaluation.evaluator INFO: Inference done 439/464. Dataloading: 0.0029 s/iter. Inference: 0.1008 s/iter. Eval: 0.2543 s/iter. Total: 0.3580 s/iter. ETA=0:00:08
+[06/01 19:30:38] d2.evaluation.evaluator INFO: Inference done 452/464. Dataloading: 0.0029 s/iter. Inference: 0.1007 s/iter. Eval: 0.2554 s/iter. Total: 0.3591 s/iter. ETA=0:00:04
+[06/01 19:30:42] d2.evaluation.evaluator INFO: Total inference time: 0:02:44.246978 (0.357837 s / iter per device, on 2 devices)
+[06/01 19:30:42] d2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:46 (0.100646 s / iter per device, on 2 devices)
+[06/01 19:32:35] d2.evaluation.coco_evaluation INFO: Preparing results for COCO format ...
+[06/01 19:32:35] d2.evaluation.coco_evaluation INFO: Saving results to output/maskrcnn/swapaug7size+anchorfull50/inference/coco_instances_results.json
+[06/01 19:32:35] d2.evaluation.coco_evaluation INFO: Evaluating predictions with unofficial COCO API...
+[06/01 19:32:35] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *bbox*
+[06/01 19:32:36] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.53 seconds.
+[06/01 19:32:36] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 19:32:36] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.07 seconds.
+[06/01 19:32:36] d2.evaluation.coco_evaluation INFO: Evaluation results for bbox: 
+|   AP   |  AP50  |  AP75  |  APs   |  APm   |  APl   |
+|:------:|:------:|:------:|:------:|:------:|:------:|
+| 56.043 | 81.266 | 63.382 | 24.968 | 67.123 | 67.417 |
+[06/01 19:32:36] d2.evaluation.coco_evaluation INFO: Per-category bbox AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 20.619 | drone-body   | 49.337 | arm                | 40.241 |
+| guard               | 60.551 | DNDN-concept | 83.298 | landing gear       | 23.166 |
+| horstab             | 31.736 | verstab      | 44.101 | boom               | 46.067 |
+| wing                | 63.656 | fuselage     | 46.097 | Fixed-wing-concept | 68.767 |
+| Shahed              | 69.591 | camera       | 29.040 | DJI-Mavic-Pro      | 76.604 |
+| DJI-Matrice-600-Pro | 81.453 | DJI-S900     | 84.408 | DJI-Spark          | 65.504 |
+| U842-Sport-Racing   | 80.581 |              |        |                    |        |
+[06/01 19:32:36] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *segm*
+[06/01 19:32:37] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.66 seconds.
+[06/01 19:32:37] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 19:32:37] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.08 seconds.
+[06/01 19:32:37] d2.evaluation.coco_evaluation INFO: Evaluation results for segm: 
+|   AP   |  AP50  |  AP75  |  APs  |  APm   |  APl   |
+|:------:|:------:|:------:|:-----:|:------:|:------:|
+| 26.915 | 63.960 | 22.067 | 8.935 | 35.156 | 54.147 |
+[06/01 19:32:37] d2.evaluation.coco_evaluation INFO: Per-category segm AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 13.953 | drone-body   | 35.763 | arm                | 5.082  |
+| guard               | 17.984 | DNDN-concept | 67.560 | landing gear       | 3.428  |
+| horstab             | 17.337 | verstab      | 18.174 | boom               | 29.505 |
+| wing                | 44.502 | fuselage     | 12.915 | Fixed-wing-concept | 38.765 |
+| Shahed              | 61.063 | camera       | 23.587 | DJI-Mavic-Pro      | 26.643 |
+| DJI-Matrice-600-Pro | 7.843  | DJI-S900     | 13.083 | DJI-Spark          | 48.673 |
+| U842-Sport-Racing   | 25.522 |              |        |                    |        |
+[06/01 19:32:37] d2.engine.defaults INFO: Evaluation results for drone_val_polygons_clean in csv format:
+[06/01 19:32:37] d2.evaluation.testing INFO: copypaste: Task: bbox
+[06/01 19:32:37] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 19:32:37] d2.evaluation.testing INFO: copypaste: 56.0430,81.2658,63.3819,24.9683,67.1233,67.4171
+[06/01 19:32:37] d2.evaluation.testing INFO: copypaste: Task: segm
+[06/01 19:32:37] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 19:32:37] d2.evaluation.testing INFO: copypaste: 26.9150,63.9597,22.0674,8.9345,35.1555,54.1471
+[06/01 19:32:37] d2.utils.events INFO:  eta: 9:51:21  iter: 1499  total_loss: 0.9124  loss_cls: 0.175  loss_box_reg: 0.3217  loss_mask: 0.3169  loss_rpn_cls: 0.01151  loss_rpn_loc: 0.08928    time: 29.9344  last_time: 10.6587  data_time: 0.2615  last_data_time: 0.4371   lr: 8e-05  max_mem: 86628M
+[06/01 19:36:09] d2.utils.events INFO:  eta: 9:33:31  iter: 1519  total_loss: 0.945  loss_cls: 0.1798  loss_box_reg: 0.3295  loss_mask: 0.3286  loss_rpn_cls: 0.01231  loss_rpn_loc: 0.09345    time: 29.6800  last_time: 8.4076  data_time: 0.2032  last_data_time: 0.0590   lr: 8e-05  max_mem: 86628M
+[06/01 19:42:13] d2.utils.events INFO:  eta: 9:17:59  iter: 1539  total_loss: 0.9287  loss_cls: 0.1767  loss_box_reg: 0.3235  loss_mask: 0.3228  loss_rpn_cls: 0.01163  loss_rpn_loc: 0.08709    time: 29.5307  last_time: 9.9007  data_time: 0.2231  last_data_time: 0.1110   lr: 8e-05  max_mem: 86628M
+[06/01 19:46:43] d2.utils.events INFO:  eta: 9:03:34  iter: 1559  total_loss: 0.935  loss_cls: 0.1856  loss_box_reg: 0.324  loss_mask: 0.3207  loss_rpn_cls: 0.01147  loss_rpn_loc: 0.0908    time: 29.3246  last_time: 10.5631  data_time: 0.3221  last_data_time: 0.2650   lr: 8e-05  max_mem: 86628M
+[06/01 19:51:36] d2.utils.events INFO:  eta: 8:45:45  iter: 1579  total_loss: 0.9197  loss_cls: 0.1774  loss_box_reg: 0.3282  loss_mask: 0.3204  loss_rpn_cls: 0.01118  loss_rpn_loc: 0.09046    time: 29.1384  last_time: 10.7610  data_time: 0.2449  last_data_time: 0.4579   lr: 8e-05  max_mem: 86628M
+[06/01 19:55:30] d2.utils.events INFO:  eta: 8:28:33  iter: 1599  total_loss: 0.9265  loss_cls: 0.1776  loss_box_reg: 0.3271  loss_mask: 0.3245  loss_rpn_cls: 0.01206  loss_rpn_loc: 0.09135    time: 28.9205  last_time: 10.3252  data_time: 0.2513  last_data_time: 0.1894   lr: 8e-05  max_mem: 86628M
+[06/01 20:01:37] d2.utils.events INFO:  eta: 8:04:45  iter: 1619  total_loss: 0.9259  loss_cls: 0.1776  loss_box_reg: 0.3238  loss_mask: 0.3224  loss_rpn_cls: 0.01118  loss_rpn_loc: 0.09133    time: 28.7895  last_time: 27.3482  data_time: 0.2637  last_data_time: 0.0552   lr: 8e-05  max_mem: 86628M
+[06/01 20:06:23] d2.utils.events INFO:  eta: 5:52:02  iter: 1639  total_loss: 0.9263  loss_cls: 0.1773  loss_box_reg: 0.3239  loss_mask: 0.3137  loss_rpn_cls: 0.01158  loss_rpn_loc: 0.09051    time: 28.6124  last_time: 27.1997  data_time: 0.3062  last_data_time: 0.4400   lr: 8e-05  max_mem: 86628M
+[06/01 20:10:53] d2.utils.events INFO:  eta: 3:55:00  iter: 1659  total_loss: 0.9397  loss_cls: 0.1826  loss_box_reg: 0.3284  loss_mask: 0.3243  loss_rpn_cls: 0.01021  loss_rpn_loc: 0.08957    time: 28.4303  last_time: 11.4289  data_time: 0.2236  last_data_time: 0.0872   lr: 8e-05  max_mem: 86628M
+[06/01 20:15:19] d2.utils.events INFO:  eta: 3:47:59  iter: 1679  total_loss: 0.944  loss_cls: 0.1797  loss_box_reg: 0.3216  loss_mask: 0.3271  loss_rpn_cls: 0.01121  loss_rpn_loc: 0.09211    time: 28.2500  last_time: 27.3324  data_time: 0.2958  last_data_time: 0.5240   lr: 8e-05  max_mem: 86628M
+[06/01 20:21:11] d2.utils.events INFO:  eta: 3:42:15  iter: 1699  total_loss: 0.9398  loss_cls: 0.1841  loss_box_reg: 0.3223  loss_mask: 0.328  loss_rpn_cls: 0.01051  loss_rpn_loc: 0.09357    time: 28.1247  last_time: 10.7648  data_time: 0.2559  last_data_time: 0.2827   lr: 8e-05  max_mem: 86628M
+[06/01 20:25:42] d2.utils.events INFO:  eta: 3:37:19  iter: 1719  total_loss: 0.9284  loss_cls: 0.1769  loss_box_reg: 0.3279  loss_mask: 0.3233  loss_rpn_cls: 0.01149  loss_rpn_loc: 0.08208    time: 27.9552  last_time: 9.9828  data_time: 0.2461  last_data_time: 0.0388   lr: 8e-05  max_mem: 86628M
+[06/01 20:32:00] d2.utils.events INFO:  eta: 3:32:36  iter: 1739  total_loss: 0.9211  loss_cls: 0.1773  loss_box_reg: 0.3249  loss_mask: 0.3166  loss_rpn_cls: 0.00977  loss_rpn_loc: 0.08471    time: 27.8509  last_time: 10.3789  data_time: 0.2380  last_data_time: 0.4382   lr: 8e-05  max_mem: 86628M
+[06/01 20:37:05] d2.utils.events INFO:  eta: 3:27:54  iter: 1759  total_loss: 0.9317  loss_cls: 0.179  loss_box_reg: 0.3247  loss_mask: 0.3242  loss_rpn_cls: 0.01104  loss_rpn_loc: 0.09176    time: 27.7075  last_time: 56.0898  data_time: 0.2613  last_data_time: 0.2479   lr: 8e-05  max_mem: 86628M
+[06/01 20:40:27] d2.utils.events INFO:  eta: 3:23:15  iter: 1779  total_loss: 0.9311  loss_cls: 0.1806  loss_box_reg: 0.3262  loss_mask: 0.3247  loss_rpn_cls: 0.009703  loss_rpn_loc: 0.08738    time: 27.5092  last_time: 10.5415  data_time: 0.2347  last_data_time: 0.1694   lr: 8e-05  max_mem: 86628M
+[06/01 20:45:03] d2.utils.events INFO:  eta: 3:19:06  iter: 1799  total_loss: 0.9169  loss_cls: 0.1781  loss_box_reg: 0.3225  loss_mask: 0.3188  loss_rpn_cls: 0.0115  loss_rpn_loc: 0.09164    time: 27.3571  last_time: 7.7322  data_time: 0.2198  last_data_time: 0.0398   lr: 8e-05  max_mem: 86628M
+[06/01 20:49:56] d2.utils.events INFO:  eta: 3:14:54  iter: 1819  total_loss: 0.9382  loss_cls: 0.1828  loss_box_reg: 0.3283  loss_mask: 0.325  loss_rpn_cls: 0.0116  loss_rpn_loc: 0.0907    time: 27.2173  last_time: 10.6008  data_time: 0.3025  last_data_time: 0.0590   lr: 8e-05  max_mem: 86628M
+[06/01 20:56:35] d2.utils.events INFO:  eta: 3:10:52  iter: 1839  total_loss: 0.9274  loss_cls: 0.178  loss_box_reg: 0.3238  loss_mask: 0.3209  loss_rpn_cls: 0.01056  loss_rpn_loc: 0.09463    time: 27.1381  last_time: 10.4418  data_time: 0.2419  last_data_time: 0.1522   lr: 8e-05  max_mem: 86628M
+[06/01 21:01:41] d2.utils.events INFO:  eta: 3:06:43  iter: 1859  total_loss: 0.9261  loss_cls: 0.1799  loss_box_reg: 0.3251  loss_mask: 0.3197  loss_rpn_cls: 0.01098  loss_rpn_loc: 0.08532    time: 27.0106  last_time: 11.0329  data_time: 0.2375  last_data_time: 0.2202   lr: 8e-05  max_mem: 86628M
+[06/01 21:06:03] d2.utils.events INFO:  eta: 3:02:50  iter: 1879  total_loss: 0.9176  loss_cls: 0.1784  loss_box_reg: 0.3254  loss_mask: 0.3199  loss_rpn_cls: 0.01122  loss_rpn_loc: 0.08505    time: 26.8624  last_time: 10.5687  data_time: 0.2503  last_data_time: 0.2922   lr: 8e-05  max_mem: 86628M
+[06/01 21:11:41] d2.utils.events INFO:  eta: 2:58:55  iter: 1899  total_loss: 0.9255  loss_cls: 0.1806  loss_box_reg: 0.3258  loss_mask: 0.3187  loss_rpn_cls: 0.01163  loss_rpn_loc: 0.08901    time: 26.7574  last_time: 10.8137  data_time: 0.2847  last_data_time: 0.5104   lr: 8e-05  max_mem: 86628M
+[06/01 21:16:33] d2.utils.events INFO:  eta: 2:55:01  iter: 1919  total_loss: 0.9344  loss_cls: 0.1795  loss_box_reg: 0.3229  loss_mask: 0.3256  loss_rpn_cls: 0.01175  loss_rpn_loc: 0.09796    time: 26.6307  last_time: 6.5173  data_time: 0.2446  last_data_time: 0.0551   lr: 8e-05  max_mem: 86628M
+[06/01 21:19:52] d2.utils.events INFO:  eta: 2:51:05  iter: 1939  total_loss: 0.9208  loss_cls: 0.172  loss_box_reg: 0.3242  loss_mask: 0.3213  loss_rpn_cls: 0.01132  loss_rpn_loc: 0.0961    time: 26.4583  last_time: 8.7515  data_time: 0.2078  last_data_time: 0.5044   lr: 8e-05  max_mem: 86628M
+[06/01 21:23:56] d2.utils.events INFO:  eta: 2:47:14  iter: 1959  total_loss: 0.925  loss_cls: 0.1773  loss_box_reg: 0.318  loss_mask: 0.3252  loss_rpn_cls: 0.01077  loss_rpn_loc: 0.09438    time: 26.3128  last_time: 10.9420  data_time: 0.2365  last_data_time: 0.1800   lr: 8e-05  max_mem: 86628M
+[06/01 21:31:06] d2.utils.events INFO:  eta: 2:43:19  iter: 1979  total_loss: 0.9329  loss_cls: 0.1818  loss_box_reg: 0.3243  loss_mask: 0.3213  loss_rpn_cls: 0.01047  loss_rpn_loc: 0.08808    time: 26.2640  last_time: 10.6013  data_time: 0.3112  last_data_time: 0.4486   lr: 8e-05  max_mem: 86628M
+[06/01 21:36:55] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[06/01 21:36:55] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[06/01 21:36:55] d2.data.common INFO: Serializing 928 elements to byte tensors and concatenating them all ...
+[06/01 21:36:55] d2.data.common INFO: Serialized dataset takes 3.80 MiB
+[06/01 21:36:55] d2.evaluation.evaluator INFO: Start inference on 464 batches
+[06/01 21:37:00] d2.evaluation.evaluator INFO: Inference done 11/464. Dataloading: 0.0016 s/iter. Inference: 0.1196 s/iter. Eval: 0.2458 s/iter. Total: 0.3671 s/iter. ETA=0:02:46
+[06/01 21:37:05] d2.evaluation.evaluator INFO: Inference done 36/464. Dataloading: 0.0025 s/iter. Inference: 0.1127 s/iter. Eval: 0.1250 s/iter. Total: 0.2403 s/iter. ETA=0:01:42
+[06/01 21:37:11] d2.evaluation.evaluator INFO: Inference done 55/464. Dataloading: 0.0027 s/iter. Inference: 0.1202 s/iter. Eval: 0.1281 s/iter. Total: 0.2510 s/iter. ETA=0:01:42
+[06/01 21:37:16] d2.evaluation.evaluator INFO: Inference done 73/464. Dataloading: 0.0027 s/iter. Inference: 0.1241 s/iter. Eval: 0.1354 s/iter. Total: 0.2622 s/iter. ETA=0:01:42
+[06/01 21:37:21] d2.evaluation.evaluator INFO: Inference done 88/464. Dataloading: 0.0027 s/iter. Inference: 0.1218 s/iter. Eval: 0.1514 s/iter. Total: 0.2759 s/iter. ETA=0:01:43
+[06/01 21:37:26] d2.evaluation.evaluator INFO: Inference done 101/464. Dataloading: 0.0027 s/iter. Inference: 0.1204 s/iter. Eval: 0.1697 s/iter. Total: 0.2929 s/iter. ETA=0:01:46
+[06/01 21:37:32] d2.evaluation.evaluator INFO: Inference done 122/464. Dataloading: 0.0027 s/iter. Inference: 0.1181 s/iter. Eval: 0.1689 s/iter. Total: 0.2898 s/iter. ETA=0:01:39
+[06/01 21:37:37] d2.evaluation.evaluator INFO: Inference done 140/464. Dataloading: 0.0027 s/iter. Inference: 0.1152 s/iter. Eval: 0.1710 s/iter. Total: 0.2889 s/iter. ETA=0:01:33
+[06/01 21:37:43] d2.evaluation.evaluator INFO: Inference done 150/464. Dataloading: 0.0027 s/iter. Inference: 0.1133 s/iter. Eval: 0.1917 s/iter. Total: 0.3077 s/iter. ETA=0:01:36
+[06/01 21:37:48] d2.evaluation.evaluator INFO: Inference done 160/464. Dataloading: 0.0027 s/iter. Inference: 0.1121 s/iter. Eval: 0.2057 s/iter. Total: 0.3206 s/iter. ETA=0:01:37
+[06/01 21:37:53] d2.evaluation.evaluator INFO: Inference done 174/464. Dataloading: 0.0027 s/iter. Inference: 0.1112 s/iter. Eval: 0.2121 s/iter. Total: 0.3260 s/iter. ETA=0:01:34
+[06/01 21:37:59] d2.evaluation.evaluator INFO: Inference done 181/464. Dataloading: 0.0027 s/iter. Inference: 0.1105 s/iter. Eval: 0.2305 s/iter. Total: 0.3437 s/iter. ETA=0:01:37
+[06/01 21:38:04] d2.evaluation.evaluator INFO: Inference done 196/464. Dataloading: 0.0027 s/iter. Inference: 0.1093 s/iter. Eval: 0.2328 s/iter. Total: 0.3448 s/iter. ETA=0:01:32
+[06/01 21:38:09] d2.evaluation.evaluator INFO: Inference done 211/464. Dataloading: 0.0027 s/iter. Inference: 0.1081 s/iter. Eval: 0.2336 s/iter. Total: 0.3444 s/iter. ETA=0:01:27
+[06/01 21:38:14] d2.evaluation.evaluator INFO: Inference done 229/464. Dataloading: 0.0027 s/iter. Inference: 0.1071 s/iter. Eval: 0.2296 s/iter. Total: 0.3394 s/iter. ETA=0:01:19
+[06/01 21:38:20] d2.evaluation.evaluator INFO: Inference done 241/464. Dataloading: 0.0027 s/iter. Inference: 0.1058 s/iter. Eval: 0.2373 s/iter. Total: 0.3458 s/iter. ETA=0:01:17
+[06/01 21:38:25] d2.evaluation.evaluator INFO: Inference done 256/464. Dataloading: 0.0027 s/iter. Inference: 0.1042 s/iter. Eval: 0.2402 s/iter. Total: 0.3472 s/iter. ETA=0:01:12
+[06/01 21:38:30] d2.evaluation.evaluator INFO: Inference done 279/464. Dataloading: 0.0027 s/iter. Inference: 0.1017 s/iter. Eval: 0.2324 s/iter. Total: 0.3369 s/iter. ETA=0:01:02
+[06/01 21:38:35] d2.evaluation.evaluator INFO: Inference done 297/464. Dataloading: 0.0027 s/iter. Inference: 0.1005 s/iter. Eval: 0.2301 s/iter. Total: 0.3334 s/iter. ETA=0:00:55
+[06/01 21:38:40] d2.evaluation.evaluator INFO: Inference done 311/464. Dataloading: 0.0027 s/iter. Inference: 0.0999 s/iter. Eval: 0.2321 s/iter. Total: 0.3347 s/iter. ETA=0:00:51
+[06/01 21:38:46] d2.evaluation.evaluator INFO: Inference done 321/464. Dataloading: 0.0027 s/iter. Inference: 0.0992 s/iter. Eval: 0.2383 s/iter. Total: 0.3403 s/iter. ETA=0:00:48
+[06/01 21:38:51] d2.evaluation.evaluator INFO: Inference done 333/464. Dataloading: 0.0027 s/iter. Inference: 0.0983 s/iter. Eval: 0.2422 s/iter. Total: 0.3433 s/iter. ETA=0:00:44
+[06/01 21:38:56] d2.evaluation.evaluator INFO: Inference done 354/464. Dataloading: 0.0027 s/iter. Inference: 0.0974 s/iter. Eval: 0.2371 s/iter. Total: 0.3373 s/iter. ETA=0:00:37
+[06/01 21:39:01] d2.evaluation.evaluator INFO: Inference done 364/464. Dataloading: 0.0027 s/iter. Inference: 0.0972 s/iter. Eval: 0.2424 s/iter. Total: 0.3424 s/iter. ETA=0:00:34
+[06/01 21:39:06] d2.evaluation.evaluator INFO: Inference done 375/464. Dataloading: 0.0027 s/iter. Inference: 0.0971 s/iter. Eval: 0.2471 s/iter. Total: 0.3469 s/iter. ETA=0:00:30
+[06/01 21:39:12] d2.evaluation.evaluator INFO: Inference done 386/464. Dataloading: 0.0027 s/iter. Inference: 0.0971 s/iter. Eval: 0.2505 s/iter. Total: 0.3504 s/iter. ETA=0:00:27
+[06/01 21:39:17] d2.evaluation.evaluator INFO: Inference done 395/464. Dataloading: 0.0027 s/iter. Inference: 0.0970 s/iter. Eval: 0.2562 s/iter. Total: 0.3560 s/iter. ETA=0:00:24
+[06/01 21:39:22] d2.evaluation.evaluator INFO: Inference done 403/464. Dataloading: 0.0027 s/iter. Inference: 0.0969 s/iter. Eval: 0.2620 s/iter. Total: 0.3616 s/iter. ETA=0:00:22
+[06/01 21:39:27] d2.evaluation.evaluator INFO: Inference done 422/464. Dataloading: 0.0027 s/iter. Inference: 0.0977 s/iter. Eval: 0.2571 s/iter. Total: 0.3576 s/iter. ETA=0:00:15
+[06/01 21:39:33] d2.evaluation.evaluator INFO: Inference done 444/464. Dataloading: 0.0027 s/iter. Inference: 0.0982 s/iter. Eval: 0.2527 s/iter. Total: 0.3537 s/iter. ETA=0:00:07
+[06/01 21:39:39] d2.evaluation.evaluator INFO: Inference done 460/464. Dataloading: 0.0027 s/iter. Inference: 0.0981 s/iter. Eval: 0.2539 s/iter. Total: 0.3548 s/iter. ETA=0:00:01
+[06/01 21:39:41] d2.evaluation.evaluator INFO: Total inference time: 0:02:42.619270 (0.354290 s / iter per device, on 2 devices)
+[06/01 21:39:41] d2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:45 (0.098186 s / iter per device, on 2 devices)
+[06/01 21:41:21] d2.evaluation.coco_evaluation INFO: Preparing results for COCO format ...
+[06/01 21:41:21] d2.evaluation.coco_evaluation INFO: Saving results to output/maskrcnn/swapaug7size+anchorfull50/inference/coco_instances_results.json
+[06/01 21:41:21] d2.evaluation.coco_evaluation INFO: Evaluating predictions with unofficial COCO API...
+[06/01 21:41:21] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *bbox*
+[06/01 21:41:22] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.53 seconds.
+[06/01 21:41:22] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 21:41:22] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.07 seconds.
+[06/01 21:41:22] d2.evaluation.coco_evaluation INFO: Evaluation results for bbox: 
+|   AP   |  AP50  |  AP75  |  APs   |  APm   |  APl   |
+|:------:|:------:|:------:|:------:|:------:|:------:|
+| 56.182 | 81.604 | 63.096 | 24.994 | 66.882 | 67.856 |
+[06/01 21:41:22] d2.evaluation.coco_evaluation INFO: Per-category bbox AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 20.637 | drone-body   | 49.381 | arm                | 40.542 |
+| guard               | 60.803 | DNDN-concept | 83.331 | landing gear       | 23.465 |
+| horstab             | 32.132 | verstab      | 43.958 | boom               | 45.965 |
+| wing                | 63.995 | fuselage     | 46.587 | Fixed-wing-concept | 68.638 |
+| Shahed              | 70.998 | camera       | 28.360 | DJI-Mavic-Pro      | 76.877 |
+| DJI-Matrice-600-Pro | 81.266 | DJI-S900     | 84.564 | DJI-Spark          | 65.606 |
+| U842-Sport-Racing   | 80.354 |              |        |                    |        |
+[06/01 21:41:23] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *segm*
+[06/01 21:41:23] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.64 seconds.
+[06/01 21:41:23] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 21:41:23] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.08 seconds.
+[06/01 21:41:23] d2.evaluation.coco_evaluation INFO: Evaluation results for segm: 
+|   AP   |  AP50  |  AP75  |  APs  |  APm   |  APl   |
+|:------:|:------:|:------:|:-----:|:------:|:------:|
+| 27.031 | 64.204 | 22.317 | 8.918 | 35.358 | 54.332 |
+[06/01 21:41:23] d2.evaluation.coco_evaluation INFO: Per-category segm AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 14.043 | drone-body   | 35.873 | arm                | 5.076  |
+| guard               | 17.861 | DNDN-concept | 67.726 | landing gear       | 3.452  |
+| horstab             | 17.491 | verstab      | 18.146 | boom               | 29.511 |
+| wing                | 45.293 | fuselage     | 13.677 | Fixed-wing-concept | 38.729 |
+| Shahed              | 60.838 | camera       | 23.451 | DJI-Mavic-Pro      | 27.050 |
+| DJI-Matrice-600-Pro | 8.185  | DJI-S900     | 13.271 | DJI-Spark          | 48.491 |
+| U842-Sport-Racing   | 25.420 |              |        |                    |        |
+[06/01 21:41:23] d2.engine.defaults INFO: Evaluation results for drone_val_polygons_clean in csv format:
+[06/01 21:41:23] d2.evaluation.testing INFO: copypaste: Task: bbox
+[06/01 21:41:23] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 21:41:23] d2.evaluation.testing INFO: copypaste: 56.1820,81.6042,63.0963,24.9941,66.8817,67.8556
+[06/01 21:41:23] d2.evaluation.testing INFO: copypaste: Task: segm
+[06/01 21:41:23] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 21:41:23] d2.evaluation.testing INFO: copypaste: 27.0309,64.2041,22.3168,8.9176,35.3581,54.3315
+[06/01 21:41:23] d2.utils.events INFO:  eta: 2:39:35  iter: 1999  total_loss: 0.9246  loss_cls: 0.1756  loss_box_reg: 0.3224  loss_mask: 0.3197  loss_rpn_cls: 0.01125  loss_rpn_loc: 0.09286    time: 26.1750  last_time: 10.9985  data_time: 0.2620  last_data_time: 0.2393   lr: 8e-05  max_mem: 86628M
+[06/01 21:45:52] d2.utils.events INFO:  eta: 2:35:55  iter: 2019  total_loss: 0.926  loss_cls: 0.1808  loss_box_reg: 0.3274  loss_mask: 0.3244  loss_rpn_cls: 0.01185  loss_rpn_loc: 0.0913    time: 26.0486  last_time: 10.6570  data_time: 0.2707  last_data_time: 0.3986   lr: 8e-05  max_mem: 86628M
+[06/01 21:50:14] d2.utils.events INFO:  eta: 2:32:12  iter: 2039  total_loss: 0.9283  loss_cls: 0.1776  loss_box_reg: 0.3246  loss_mask: 0.3183  loss_rpn_cls: 0.01113  loss_rpn_loc: 0.09436    time: 25.9217  last_time: 10.4531  data_time: 0.2743  last_data_time: 0.5085   lr: 8e-05  max_mem: 86628M
+[06/01 21:54:03] d2.utils.events INFO:  eta: 2:28:24  iter: 2059  total_loss: 0.9289  loss_cls: 0.1758  loss_box_reg: 0.3199  loss_mask: 0.3198  loss_rpn_cls: 0.01113  loss_rpn_loc: 0.0937    time: 25.7809  last_time: 8.9464  data_time: 0.2225  last_data_time: 0.2488   lr: 8e-05  max_mem: 86628M
+[06/01 21:58:04] d2.utils.events INFO:  eta: 2:24:35  iter: 2079  total_loss: 0.9397  loss_cls: 0.1768  loss_box_reg: 0.3297  loss_mask: 0.3275  loss_rpn_cls: 0.01083  loss_rpn_loc: 0.08807    time: 25.6486  last_time: 56.0154  data_time: 0.3264  last_data_time: 0.4652   lr: 8e-05  max_mem: 86628M
+[06/01 22:01:24] d2.utils.events INFO:  eta: 2:20:57  iter: 2099  total_loss: 0.9201  loss_cls: 0.1755  loss_box_reg: 0.3195  loss_mask: 0.3233  loss_rpn_cls: 0.01073  loss_rpn_loc: 0.08914    time: 25.4998  last_time: 10.6936  data_time: 0.2670  last_data_time: 0.3678   lr: 8e-05  max_mem: 86628M
+[06/01 22:05:32] d2.utils.events INFO:  eta: 2:17:26  iter: 2119  total_loss: 0.9438  loss_cls: 0.1838  loss_box_reg: 0.3312  loss_mask: 0.3284  loss_rpn_cls: 0.01148  loss_rpn_loc: 0.08347    time: 25.3759  last_time: 55.3777  data_time: 0.2584  last_data_time: 0.0995   lr: 8e-05  max_mem: 86628M
+[06/01 22:10:42] d2.utils.events INFO:  eta: 2:13:47  iter: 2139  total_loss: 0.9197  loss_cls: 0.1744  loss_box_reg: 0.3242  loss_mask: 0.319  loss_rpn_cls: 0.01134  loss_rpn_loc: 0.0915    time: 25.2837  last_time: 10.4707  data_time: 0.2577  last_data_time: 0.1441   lr: 8e-05  max_mem: 86628M
+[06/01 22:14:25] d2.utils.events INFO:  eta: 2:10:09  iter: 2159  total_loss: 0.9223  loss_cls: 0.1779  loss_box_reg: 0.3233  loss_mask: 0.3232  loss_rpn_cls: 0.01128  loss_rpn_loc: 0.0896    time: 25.1526  last_time: 10.9313  data_time: 0.2879  last_data_time: 0.4926   lr: 8e-05  max_mem: 86628M
+[06/01 22:18:46] d2.utils.events INFO:  eta: 2:06:32  iter: 2179  total_loss: 0.9336  loss_cls: 0.1767  loss_box_reg: 0.3236  loss_mask: 0.3222  loss_rpn_cls: 0.01131  loss_rpn_loc: 0.0956    time: 25.0414  last_time: 10.0736  data_time: 0.2755  last_data_time: 0.1598   lr: 8e-05  max_mem: 86628M
+[06/01 22:22:55] d2.utils.events INFO:  eta: 2:02:57  iter: 2199  total_loss: 0.9315  loss_cls: 0.1801  loss_box_reg: 0.3249  loss_mask: 0.3244  loss_rpn_cls: 0.01122  loss_rpn_loc: 0.09151    time: 24.9270  last_time: 10.7169  data_time: 0.3242  last_data_time: 0.6910   lr: 8e-05  max_mem: 86628M
+[06/01 22:27:48] d2.utils.events INFO:  eta: 1:59:25  iter: 2219  total_loss: 0.9213  loss_cls: 0.1808  loss_box_reg: 0.3179  loss_mask: 0.3223  loss_rpn_cls: 0.01064  loss_rpn_loc: 0.08558    time: 24.8342  last_time: 10.6328  data_time: 0.2213  last_data_time: 0.1783   lr: 8e-05  max_mem: 86628M
+[06/01 22:32:42] d2.utils.events INFO:  eta: 1:55:51  iter: 2239  total_loss: 0.92  loss_cls: 0.1777  loss_box_reg: 0.3195  loss_mask: 0.3197  loss_rpn_cls: 0.01219  loss_rpn_loc: 0.09116    time: 24.7434  last_time: 6.7030  data_time: 0.2473  last_data_time: 0.0560   lr: 8e-05  max_mem: 86628M
+[06/01 22:36:30] d2.utils.events INFO:  eta: 1:52:13  iter: 2259  total_loss: 0.9045  loss_cls: 0.175  loss_box_reg: 0.3206  loss_mask: 0.3195  loss_rpn_cls: 0.01154  loss_rpn_loc: 0.08741    time: 24.6252  last_time: 9.0033  data_time: 0.2819  last_data_time: 0.4074   lr: 8e-05  max_mem: 86628M
+[06/01 22:40:41] d2.utils.events INFO:  eta: 1:48:48  iter: 2279  total_loss: 0.9249  loss_cls: 0.1791  loss_box_reg: 0.3241  loss_mask: 0.316  loss_rpn_cls: 0.01148  loss_rpn_loc: 0.08954    time: 24.5192  last_time: 61.6946  data_time: 0.3049  last_data_time: 0.1954   lr: 8e-05  max_mem: 86628M
+[06/01 22:45:29] d2.utils.events INFO:  eta: 1:45:15  iter: 2299  total_loss: 0.9377  loss_cls: 0.1801  loss_box_reg: 0.3302  loss_mask: 0.3256  loss_rpn_cls: 0.01156  loss_rpn_loc: 0.08756    time: 24.4314  last_time: 27.6262  data_time: 0.2567  last_data_time: 0.2679   lr: 8e-05  max_mem: 86628M
+[06/01 22:49:54] d2.utils.events INFO:  eta: 1:41:43  iter: 2319  total_loss: 0.9208  loss_cls: 0.1769  loss_box_reg: 0.3218  loss_mask: 0.3164  loss_rpn_cls: 0.01028  loss_rpn_loc: 0.09503    time: 24.3347  last_time: 10.7459  data_time: 0.2151  last_data_time: 0.2205   lr: 8e-05  max_mem: 86628M
+[06/01 22:53:59] d2.utils.events INFO:  eta: 1:38:08  iter: 2339  total_loss: 0.9111  loss_cls: 0.1745  loss_box_reg: 0.324  loss_mask: 0.3179  loss_rpn_cls: 0.01128  loss_rpn_loc: 0.08558    time: 24.2312  last_time: 10.2514  data_time: 0.1953  last_data_time: 0.0778   lr: 8e-05  max_mem: 86628M
+[06/01 22:58:03] d2.utils.events INFO:  eta: 1:34:34  iter: 2359  total_loss: 0.9218  loss_cls: 0.1794  loss_box_reg: 0.3215  loss_mask: 0.3208  loss_rpn_cls: 0.01118  loss_rpn_loc: 0.08819    time: 24.1295  last_time: 10.4687  data_time: 0.2724  last_data_time: 0.1423   lr: 8e-05  max_mem: 86628M
+[06/01 23:03:03] d2.utils.events INFO:  eta: 1:31:04  iter: 2379  total_loss: 0.924  loss_cls: 0.1764  loss_box_reg: 0.3163  loss_mask: 0.3278  loss_rpn_cls: 0.01134  loss_rpn_loc: 0.08857    time: 24.0527  last_time: 10.1852  data_time: 0.2648  last_data_time: 0.0947   lr: 8e-05  max_mem: 86628M
+[06/01 23:07:13] d2.utils.events INFO:  eta: 1:27:27  iter: 2399  total_loss: 0.9281  loss_cls: 0.1787  loss_box_reg: 0.3282  loss_mask: 0.3231  loss_rpn_cls: 0.0108  loss_rpn_loc: 0.09259    time: 23.9562  last_time: 10.2098  data_time: 0.2221  last_data_time: 0.0770   lr: 8e-05  max_mem: 86628M
+[06/01 23:11:39] d2.utils.events INFO:  eta: 1:24:00  iter: 2419  total_loss: 0.9213  loss_cls: 0.1774  loss_box_reg: 0.3207  loss_mask: 0.316  loss_rpn_cls: 0.01158  loss_rpn_loc: 0.08949    time: 23.8679  last_time: 6.6411  data_time: 0.3242  last_data_time: 0.0882   lr: 8e-05  max_mem: 86628M
+[06/01 23:15:40] d2.utils.events INFO:  eta: 1:20:26  iter: 2439  total_loss: 0.9252  loss_cls: 0.1815  loss_box_reg: 0.3254  loss_mask: 0.3191  loss_rpn_cls: 0.01177  loss_rpn_loc: 0.08744    time: 23.7709  last_time: 8.0414  data_time: 0.2578  last_data_time: 0.2091   lr: 8e-05  max_mem: 86628M
+[06/01 23:18:58] d2.utils.events INFO:  eta: 1:16:55  iter: 2459  total_loss: 0.9224  loss_cls: 0.1784  loss_box_reg: 0.3208  loss_mask: 0.323  loss_rpn_cls: 0.01177  loss_rpn_loc: 0.08988    time: 23.6583  last_time: 10.2049  data_time: 0.3088  last_data_time: 0.1863   lr: 8e-05  max_mem: 86628M
+[06/01 23:23:21] d2.utils.events INFO:  eta: 1:13:26  iter: 2479  total_loss: 0.9255  loss_cls: 0.1824  loss_box_reg: 0.3241  loss_mask: 0.322  loss_rpn_cls: 0.01078  loss_rpn_loc: 0.08914    time: 23.5736  last_time: 8.9739  data_time: 0.2700  last_data_time: 0.6201   lr: 8e-05  max_mem: 86628M
+[06/01 23:27:00] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[06/01 23:27:00] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[06/01 23:27:00] d2.data.common INFO: Serializing 928 elements to byte tensors and concatenating them all ...
+[06/01 23:27:01] d2.data.common INFO: Serialized dataset takes 3.80 MiB
+[06/01 23:27:01] d2.evaluation.evaluator INFO: Start inference on 464 batches
+[06/01 23:27:06] d2.evaluation.evaluator INFO: Inference done 11/464. Dataloading: 0.0021 s/iter. Inference: 0.1196 s/iter. Eval: 0.2358 s/iter. Total: 0.3574 s/iter. ETA=0:02:41
+[06/01 23:27:11] d2.evaluation.evaluator INFO: Inference done 36/464. Dataloading: 0.0026 s/iter. Inference: 0.1122 s/iter. Eval: 0.1226 s/iter. Total: 0.2374 s/iter. ETA=0:01:41
+[06/01 23:27:16] d2.evaluation.evaluator INFO: Inference done 55/464. Dataloading: 0.0029 s/iter. Inference: 0.1197 s/iter. Eval: 0.1258 s/iter. Total: 0.2485 s/iter. ETA=0:01:41
+[06/01 23:27:21] d2.evaluation.evaluator INFO: Inference done 73/464. Dataloading: 0.0030 s/iter. Inference: 0.1236 s/iter. Eval: 0.1305 s/iter. Total: 0.2571 s/iter. ETA=0:01:40
+[06/01 23:27:27] d2.evaluation.evaluator INFO: Inference done 90/464. Dataloading: 0.0031 s/iter. Inference: 0.1210 s/iter. Eval: 0.1421 s/iter. Total: 0.2663 s/iter. ETA=0:01:39
+[06/01 23:27:32] d2.evaluation.evaluator INFO: Inference done 105/464. Dataloading: 0.0031 s/iter. Inference: 0.1194 s/iter. Eval: 0.1541 s/iter. Total: 0.2766 s/iter. ETA=0:01:39
+[06/01 23:27:37] d2.evaluation.evaluator INFO: Inference done 124/464. Dataloading: 0.0031 s/iter. Inference: 0.1171 s/iter. Eval: 0.1555 s/iter. Total: 0.2757 s/iter. ETA=0:01:33
+[06/01 23:27:42] d2.evaluation.evaluator INFO: Inference done 143/464. Dataloading: 0.0031 s/iter. Inference: 0.1135 s/iter. Eval: 0.1596 s/iter. Total: 0.2763 s/iter. ETA=0:01:28
+[06/01 23:27:47] d2.evaluation.evaluator INFO: Inference done 153/464. Dataloading: 0.0031 s/iter. Inference: 0.1118 s/iter. Eval: 0.1769 s/iter. Total: 0.2919 s/iter. ETA=0:01:30
+[06/01 23:27:52] d2.evaluation.evaluator INFO: Inference done 171/464. Dataloading: 0.0031 s/iter. Inference: 0.1104 s/iter. Eval: 0.1778 s/iter. Total: 0.2913 s/iter. ETA=0:01:25
+[06/01 23:27:58] d2.evaluation.evaluator INFO: Inference done 184/464. Dataloading: 0.0031 s/iter. Inference: 0.1092 s/iter. Eval: 0.1902 s/iter. Total: 0.3025 s/iter. ETA=0:01:24
+[06/01 23:28:03] d2.evaluation.evaluator INFO: Inference done 197/464. Dataloading: 0.0031 s/iter. Inference: 0.1082 s/iter. Eval: 0.1974 s/iter. Total: 0.3088 s/iter. ETA=0:01:22
+[06/01 23:28:08] d2.evaluation.evaluator INFO: Inference done 216/464. Dataloading: 0.0031 s/iter. Inference: 0.1066 s/iter. Eval: 0.1958 s/iter. Total: 0.3056 s/iter. ETA=0:01:15
+[06/01 23:28:14] d2.evaluation.evaluator INFO: Inference done 234/464. Dataloading: 0.0032 s/iter. Inference: 0.1055 s/iter. Eval: 0.1963 s/iter. Total: 0.3050 s/iter. ETA=0:01:10
+[06/01 23:28:19] d2.evaluation.evaluator INFO: Inference done 245/464. Dataloading: 0.0032 s/iter. Inference: 0.1043 s/iter. Eval: 0.2047 s/iter. Total: 0.3122 s/iter. ETA=0:01:08
+[06/01 23:28:24] d2.evaluation.evaluator INFO: Inference done 260/464. Dataloading: 0.0032 s/iter. Inference: 0.1027 s/iter. Eval: 0.2095 s/iter. Total: 0.3154 s/iter. ETA=0:01:04
+[06/01 23:28:29] d2.evaluation.evaluator INFO: Inference done 288/464. Dataloading: 0.0032 s/iter. Inference: 0.0998 s/iter. Eval: 0.1990 s/iter. Total: 0.3020 s/iter. ETA=0:00:53
+[06/01 23:28:35] d2.evaluation.evaluator INFO: Inference done 304/464. Dataloading: 0.0032 s/iter. Inference: 0.1017 s/iter. Eval: 0.1985 s/iter. Total: 0.3034 s/iter. ETA=0:00:48
+[06/01 23:28:40] d2.evaluation.evaluator INFO: Inference done 318/464. Dataloading: 0.0032 s/iter. Inference: 0.1016 s/iter. Eval: 0.2011 s/iter. Total: 0.3059 s/iter. ETA=0:00:44
+[06/01 23:28:45] d2.evaluation.evaluator INFO: Inference done 332/464. Dataloading: 0.0032 s/iter. Inference: 0.1005 s/iter. Eval: 0.2065 s/iter. Total: 0.3102 s/iter. ETA=0:00:40
+[06/01 23:28:50] d2.evaluation.evaluator INFO: Inference done 350/464. Dataloading: 0.0031 s/iter. Inference: 0.0994 s/iter. Eval: 0.2064 s/iter. Total: 0.3090 s/iter. ETA=0:00:35
+[06/01 23:28:56] d2.evaluation.evaluator INFO: Inference done 364/464. Dataloading: 0.0032 s/iter. Inference: 0.0991 s/iter. Eval: 0.2089 s/iter. Total: 0.3112 s/iter. ETA=0:00:31
+[06/01 23:29:01] d2.evaluation.evaluator INFO: Inference done 378/464. Dataloading: 0.0031 s/iter. Inference: 0.0990 s/iter. Eval: 0.2113 s/iter. Total: 0.3134 s/iter. ETA=0:00:26
+[06/01 23:29:07] d2.evaluation.evaluator INFO: Inference done 390/464. Dataloading: 0.0031 s/iter. Inference: 0.0989 s/iter. Eval: 0.2183 s/iter. Total: 0.3204 s/iter. ETA=0:00:23
+[06/01 23:29:13] d2.evaluation.evaluator INFO: Inference done 401/464. Dataloading: 0.0031 s/iter. Inference: 0.0985 s/iter. Eval: 0.2236 s/iter. Total: 0.3253 s/iter. ETA=0:00:20
+[06/01 23:29:18] d2.evaluation.evaluator INFO: Inference done 413/464. Dataloading: 0.0031 s/iter. Inference: 0.0987 s/iter. Eval: 0.2262 s/iter. Total: 0.3281 s/iter. ETA=0:00:16
+[06/01 23:29:23] d2.evaluation.evaluator INFO: Inference done 432/464. Dataloading: 0.0031 s/iter. Inference: 0.0996 s/iter. Eval: 0.2228 s/iter. Total: 0.3255 s/iter. ETA=0:00:10
+[06/01 23:29:28] d2.evaluation.evaluator INFO: Inference done 445/464. Dataloading: 0.0031 s/iter. Inference: 0.0996 s/iter. Eval: 0.2248 s/iter. Total: 0.3276 s/iter. ETA=0:00:06
+[06/01 23:29:33] d2.evaluation.evaluator INFO: Inference done 460/464. Dataloading: 0.0031 s/iter. Inference: 0.0995 s/iter. Eval: 0.2261 s/iter. Total: 0.3288 s/iter. ETA=0:00:01
+[06/01 23:29:35] d2.evaluation.evaluator INFO: Total inference time: 0:02:30.711602 (0.328348 s / iter per device, on 2 devices)
+[06/01 23:29:35] d2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:45 (0.099526 s / iter per device, on 2 devices)
+[06/01 23:31:25] d2.evaluation.coco_evaluation INFO: Preparing results for COCO format ...
+[06/01 23:31:25] d2.evaluation.coco_evaluation INFO: Saving results to output/maskrcnn/swapaug7size+anchorfull50/inference/coco_instances_results.json
+[06/01 23:31:25] d2.evaluation.coco_evaluation INFO: Evaluating predictions with unofficial COCO API...
+[06/01 23:31:25] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *bbox*
+[06/01 23:31:26] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.56 seconds.
+[06/01 23:31:26] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 23:31:26] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.08 seconds.
+[06/01 23:31:26] d2.evaluation.coco_evaluation INFO: Evaluation results for bbox: 
+|   AP   |  AP50  |  AP75  |  APs   |  APm   |  APl   |
+|:------:|:------:|:------:|:------:|:------:|:------:|
+| 56.361 | 81.597 | 63.490 | 25.179 | 67.378 | 68.366 |
+[06/01 23:31:26] d2.evaluation.coco_evaluation INFO: Per-category bbox AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 20.848 | drone-body   | 49.573 | arm                | 40.666 |
+| guard               | 60.875 | DNDN-concept | 83.400 | landing gear       | 23.740 |
+| horstab             | 32.064 | verstab      | 44.748 | boom               | 46.673 |
+| wing                | 64.208 | fuselage     | 46.985 | Fixed-wing-concept | 69.533 |
+| Shahed              | 70.079 | camera       | 28.714 | DJI-Mavic-Pro      | 76.819 |
+| DJI-Matrice-600-Pro | 80.878 | DJI-S900     | 84.534 | DJI-Spark          | 65.699 |
+| U842-Sport-Racing   | 80.817 |              |        |                    |        |
+[06/01 23:31:26] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *segm*
+[06/01 23:31:27] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.65 seconds.
+[06/01 23:31:27] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/01 23:31:27] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.07 seconds.
+[06/01 23:31:27] d2.evaluation.coco_evaluation INFO: Evaluation results for segm: 
+|   AP   |  AP50  |  AP75  |  APs  |  APm   |  APl   |
+|:------:|:------:|:------:|:-----:|:------:|:------:|
+| 27.128 | 64.406 | 22.562 | 9.004 | 35.543 | 54.000 |
+[06/01 23:31:27] d2.evaluation.coco_evaluation INFO: Per-category segm AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 14.251 | drone-body   | 35.835 | arm                | 5.263  |
+| guard               | 17.953 | DNDN-concept | 67.860 | landing gear       | 3.552  |
+| horstab             | 17.460 | verstab      | 18.602 | boom               | 29.842 |
+| wing                | 44.889 | fuselage     | 13.606 | Fixed-wing-concept | 38.771 |
+| Shahed              | 60.806 | camera       | 23.723 | DJI-Mavic-Pro      | 27.173 |
+| DJI-Matrice-600-Pro | 8.303  | DJI-S900     | 13.396 | DJI-Spark          | 48.630 |
+| U842-Sport-Racing   | 25.522 |              |        |                    |        |
+[06/01 23:31:27] d2.engine.defaults INFO: Evaluation results for drone_val_polygons_clean in csv format:
+[06/01 23:31:27] d2.evaluation.testing INFO: copypaste: Task: bbox
+[06/01 23:31:27] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 23:31:27] d2.evaluation.testing INFO: copypaste: 56.3607,81.5973,63.4898,25.1789,67.3783,68.3658
+[06/01 23:31:27] d2.evaluation.testing INFO: copypaste: Task: segm
+[06/01 23:31:27] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/01 23:31:27] d2.evaluation.testing INFO: copypaste: 27.1282,64.4062,22.5622,9.0039,35.5434,54.0002
+[06/01 23:31:27] d2.utils.events INFO:  eta: 1:09:55  iter: 2499  total_loss: 0.9221  loss_cls: 0.1782  loss_box_reg: 0.3228  loss_mask: 0.3172  loss_rpn_cls: 0.01094  loss_rpn_loc: 0.09187    time: 23.4713  last_time: 10.2462  data_time: 0.2146  last_data_time: 0.1845   lr: 8e-05  max_mem: 86628M
+[06/01 23:34:47] d2.utils.events INFO:  eta: 1:06:27  iter: 2519  total_loss: 0.921  loss_cls: 0.1742  loss_box_reg: 0.3243  loss_mask: 0.318  loss_rpn_cls: 0.01143  loss_rpn_loc: 0.09316    time: 23.3641  last_time: 7.8077  data_time: 0.2389  last_data_time: 0.0774   lr: 8e-05  max_mem: 86628M
+[06/01 23:41:16] d2.utils.events INFO:  eta: 1:03:02  iter: 2539  total_loss: 0.9287  loss_cls: 0.1781  loss_box_reg: 0.3208  loss_mask: 0.3231  loss_rpn_cls: 0.01051  loss_rpn_loc: 0.08925    time: 23.3333  last_time: 8.2229  data_time: 0.2972  last_data_time: 0.0778   lr: 8e-05  max_mem: 86628M
+[06/01 23:45:27] d2.utils.events INFO:  eta: 0:59:29  iter: 2559  total_loss: 0.918  loss_cls: 0.1765  loss_box_reg: 0.3207  loss_mask: 0.3204  loss_rpn_cls: 0.01028  loss_rpn_loc: 0.08748    time: 23.2492  last_time: 10.9715  data_time: 0.2496  last_data_time: 0.5399   lr: 8e-05  max_mem: 86628M
+[06/01 23:49:33] d2.utils.events INFO:  eta: 0:55:58  iter: 2579  total_loss: 0.9389  loss_cls: 0.1758  loss_box_reg: 0.3233  loss_mask: 0.322  loss_rpn_cls: 0.01108  loss_rpn_loc: 0.0911    time: 23.1640  last_time: 10.6386  data_time: 0.2091  last_data_time: 0.4911   lr: 8e-05  max_mem: 86628M
+[06/01 23:53:40] d2.utils.events INFO:  eta: 0:52:29  iter: 2599  total_loss: 0.9278  loss_cls: 0.18  loss_box_reg: 0.3212  loss_mask: 0.321  loss_rpn_cls: 0.01062  loss_rpn_loc: 0.09725    time: 23.0810  last_time: 10.7923  data_time: 0.2684  last_data_time: 0.2465   lr: 8e-05  max_mem: 86628M
+[06/01 23:58:10] d2.utils.events INFO:  eta: 0:49:02  iter: 2619  total_loss: 0.922  loss_cls: 0.1785  loss_box_reg: 0.3263  loss_mask: 0.3173  loss_rpn_cls: 0.01091  loss_rpn_loc: 0.08915    time: 23.0075  last_time: 10.6644  data_time: 0.2429  last_data_time: 0.0528   lr: 8e-05  max_mem: 86628M
+[06/02 00:02:00] d2.utils.events INFO:  eta: 0:45:31  iter: 2639  total_loss: 0.9088  loss_cls: 0.1737  loss_box_reg: 0.3174  loss_mask: 0.3196  loss_rpn_cls: 0.01204  loss_rpn_loc: 0.08822    time: 22.9202  last_time: 10.5777  data_time: 0.2728  last_data_time: 0.1364   lr: 8e-05  max_mem: 86628M
+[06/02 00:06:37] d2.utils.events INFO:  eta: 0:42:02  iter: 2659  total_loss: 0.9152  loss_cls: 0.1784  loss_box_reg: 0.3241  loss_mask: 0.3171  loss_rpn_cls: 0.01036  loss_rpn_loc: 0.08382    time: 22.8522  last_time: 11.0410  data_time: 0.2605  last_data_time: 0.3366   lr: 8e-05  max_mem: 86628M
+[06/02 00:11:38] d2.utils.events INFO:  eta: 0:38:32  iter: 2679  total_loss: 0.9219  loss_cls: 0.1766  loss_box_reg: 0.3284  loss_mask: 0.318  loss_rpn_cls: 0.01113  loss_rpn_loc: 0.08488    time: 22.7938  last_time: 11.3570  data_time: 0.2533  last_data_time: 0.0626   lr: 8e-05  max_mem: 86628M
+[06/02 00:15:26] d2.utils.events INFO:  eta: 0:35:01  iter: 2699  total_loss: 0.9247  loss_cls: 0.1793  loss_box_reg: 0.3248  loss_mask: 0.3269  loss_rpn_cls: 0.01069  loss_rpn_loc: 0.09301    time: 22.7094  last_time: 28.8790  data_time: 0.2611  last_data_time: 0.5293   lr: 8e-05  max_mem: 86628M
+[06/02 00:18:42] d2.utils.events INFO:  eta: 0:31:30  iter: 2719  total_loss: 0.9402  loss_cls: 0.1818  loss_box_reg: 0.3193  loss_mask: 0.3184  loss_rpn_cls: 0.01159  loss_rpn_loc: 0.09475    time: 22.6145  last_time: 9.2635  data_time: 0.2702  last_data_time: 0.5443   lr: 8e-05  max_mem: 86628M
+[06/02 00:22:01] d2.utils.events INFO:  eta: 0:28:00  iter: 2739  total_loss: 0.9148  loss_cls: 0.176  loss_box_reg: 0.3239  loss_mask: 0.3129  loss_rpn_cls: 0.01147  loss_rpn_loc: 0.08719    time: 22.5219  last_time: 10.3408  data_time: 0.2774  last_data_time: 0.4831   lr: 8e-05  max_mem: 86628M
+[06/02 00:26:45] d2.utils.events INFO:  eta: 0:24:31  iter: 2759  total_loss: 0.9338  loss_cls: 0.1805  loss_box_reg: 0.3247  loss_mask: 0.3177  loss_rpn_cls: 0.01054  loss_rpn_loc: 0.0885    time: 22.4614  last_time: 10.8173  data_time: 0.2575  last_data_time: 0.3132   lr: 8e-05  max_mem: 86628M
+[06/02 00:30:21] d2.utils.events INFO:  eta: 0:21:01  iter: 2779  total_loss: 0.9301  loss_cls: 0.1802  loss_box_reg: 0.3222  loss_mask: 0.324  loss_rpn_cls: 0.01148  loss_rpn_loc: 0.08719    time: 22.3776  last_time: 10.5234  data_time: 0.2138  last_data_time: 0.3899   lr: 8e-05  max_mem: 86628M
+[06/02 00:34:32] d2.utils.events INFO:  eta: 0:17:31  iter: 2799  total_loss: 0.9083  loss_cls: 0.1729  loss_box_reg: 0.3179  loss_mask: 0.32  loss_rpn_cls: 0.01052  loss_rpn_loc: 0.0841    time: 22.3072  last_time: 10.8985  data_time: 0.2595  last_data_time: 0.4891   lr: 8e-05  max_mem: 86628M
+[06/02 00:38:32] d2.utils.events INFO:  eta: 0:14:00  iter: 2819  total_loss: 0.9214  loss_cls: 0.1758  loss_box_reg: 0.3243  loss_mask: 0.3228  loss_rpn_cls: 0.01082  loss_rpn_loc: 0.0833    time: 22.2342  last_time: 10.3184  data_time: 0.2333  last_data_time: 0.2209   lr: 8e-05  max_mem: 86628M
+[06/02 00:43:02] d2.utils.events INFO:  eta: 0:10:30  iter: 2839  total_loss: 0.9212  loss_cls: 0.1756  loss_box_reg: 0.32  loss_mask: 0.3195  loss_rpn_cls: 0.01117  loss_rpn_loc: 0.08841    time: 22.1726  last_time: 10.3870  data_time: 0.2785  last_data_time: 0.2505   lr: 8e-05  max_mem: 86628M
+[06/02 00:46:17] d2.utils.events INFO:  eta: 0:07:00  iter: 2859  total_loss: 0.9115  loss_cls: 0.1751  loss_box_reg: 0.3197  loss_mask: 0.3179  loss_rpn_cls: 0.01126  loss_rpn_loc: 0.08524    time: 22.0856  last_time: 7.9772  data_time: 0.3171  last_data_time: 0.5393   lr: 8e-05  max_mem: 86628M
+[06/02 00:49:51] d2.utils.events INFO:  eta: 0:03:30  iter: 2879  total_loss: 0.93  loss_cls: 0.1742  loss_box_reg: 0.3226  loss_mask: 0.3211  loss_rpn_cls: 0.01069  loss_rpn_loc: 0.09282    time: 22.0063  last_time: 10.6999  data_time: 0.2732  last_data_time: 0.2753   lr: 8e-05  max_mem: 86628M
+[06/02 00:53:13] d2.utils.events INFO:  eta: 0:00:00  iter: 2899  total_loss: 0.9279  loss_cls: 0.1765  loss_box_reg: 0.3288  loss_mask: 0.3193  loss_rpn_cls: 0.01024  loss_rpn_loc: 0.08496    time: 21.9236  last_time: 10.2709  data_time: 0.2268  last_data_time: 0.0526   lr: 8e-05  max_mem: 86628M
+[06/02 00:53:13] d2.engine.hooks INFO: Overall training speed: 2898 iterations in 17:38:54 (21.9236 s / it)
+[06/02 00:53:13] d2.engine.hooks INFO: Total training time: 18:03:38 (0:24:43 on hooks)
+[06/02 00:53:13] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[06/02 00:53:13] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[06/02 00:53:13] d2.data.common INFO: Serializing 928 elements to byte tensors and concatenating them all ...
+[06/02 00:53:13] d2.data.common INFO: Serialized dataset takes 3.80 MiB
+[06/02 00:53:13] d2.evaluation.evaluator INFO: Start inference on 464 batches
+[06/02 00:53:16] d2.evaluation.evaluator INFO: Inference done 11/464. Dataloading: 0.0027 s/iter. Inference: 0.1204 s/iter. Eval: 0.1092 s/iter. Total: 0.2323 s/iter. ETA=0:01:45
+[06/02 00:53:21] d2.evaluation.evaluator INFO: Inference done 36/464. Dataloading: 0.0031 s/iter. Inference: 0.1131 s/iter. Eval: 0.0967 s/iter. Total: 0.2129 s/iter. ETA=0:01:31
+[06/02 00:53:26] d2.evaluation.evaluator INFO: Inference done 55/464. Dataloading: 0.0031 s/iter. Inference: 0.1203 s/iter. Eval: 0.1098 s/iter. Total: 0.2332 s/iter. ETA=0:01:35
+[06/02 00:53:31] d2.evaluation.evaluator INFO: Inference done 73/464. Dataloading: 0.0032 s/iter. Inference: 0.1238 s/iter. Eval: 0.1183 s/iter. Total: 0.2453 s/iter. ETA=0:01:35
+[06/02 00:53:36] d2.evaluation.evaluator INFO: Inference done 89/464. Dataloading: 0.0031 s/iter. Inference: 0.1215 s/iter. Eval: 0.1341 s/iter. Total: 0.2588 s/iter. ETA=0:01:37
+[06/02 00:53:41] d2.evaluation.evaluator INFO: Inference done 104/464. Dataloading: 0.0031 s/iter. Inference: 0.1199 s/iter. Eval: 0.1477 s/iter. Total: 0.2708 s/iter. ETA=0:01:37
+[06/02 00:53:47] d2.evaluation.evaluator INFO: Inference done 123/464. Dataloading: 0.0032 s/iter. Inference: 0.1179 s/iter. Eval: 0.1509 s/iter. Total: 0.2720 s/iter. ETA=0:01:32
+[06/02 00:53:52] d2.evaluation.evaluator INFO: Inference done 143/464. Dataloading: 0.0031 s/iter. Inference: 0.1143 s/iter. Eval: 0.1544 s/iter. Total: 0.2719 s/iter. ETA=0:01:27
+[06/02 00:53:57] d2.evaluation.evaluator INFO: Inference done 153/464. Dataloading: 0.0032 s/iter. Inference: 0.1126 s/iter. Eval: 0.1725 s/iter. Total: 0.2883 s/iter. ETA=0:01:29
+[06/02 00:54:02] d2.evaluation.evaluator INFO: Inference done 171/464. Dataloading: 0.0031 s/iter. Inference: 0.1113 s/iter. Eval: 0.1738 s/iter. Total: 0.2883 s/iter. ETA=0:01:24
+[06/02 00:54:08] d2.evaluation.evaluator INFO: Inference done 184/464. Dataloading: 0.0031 s/iter. Inference: 0.1102 s/iter. Eval: 0.1856 s/iter. Total: 0.2990 s/iter. ETA=0:01:23
+[06/02 00:54:13] d2.evaluation.evaluator INFO: Inference done 197/464. Dataloading: 0.0032 s/iter. Inference: 0.1091 s/iter. Eval: 0.1927 s/iter. Total: 0.3051 s/iter. ETA=0:01:21
+[06/02 00:54:18] d2.evaluation.evaluator INFO: Inference done 216/464. Dataloading: 0.0032 s/iter. Inference: 0.1074 s/iter. Eval: 0.1910 s/iter. Total: 0.3016 s/iter. ETA=0:01:14
+[06/02 00:54:24] d2.evaluation.evaluator INFO: Inference done 233/464. Dataloading: 0.0032 s/iter. Inference: 0.1064 s/iter. Eval: 0.1931 s/iter. Total: 0.3028 s/iter. ETA=0:01:09
+[06/02 00:54:29] d2.evaluation.evaluator INFO: Inference done 244/464. Dataloading: 0.0032 s/iter. Inference: 0.1053 s/iter. Eval: 0.2022 s/iter. Total: 0.3107 s/iter. ETA=0:01:08
+[06/02 00:54:34] d2.evaluation.evaluator INFO: Inference done 260/464. Dataloading: 0.0032 s/iter. Inference: 0.1035 s/iter. Eval: 0.2060 s/iter. Total: 0.3128 s/iter. ETA=0:01:03
+[06/02 00:54:39] d2.evaluation.evaluator INFO: Inference done 287/464. Dataloading: 0.0032 s/iter. Inference: 0.1007 s/iter. Eval: 0.1967 s/iter. Total: 0.3006 s/iter. ETA=0:00:53
+[06/02 00:54:44] d2.evaluation.evaluator INFO: Inference done 306/464. Dataloading: 0.0032 s/iter. Inference: 0.1001 s/iter. Eval: 0.1951 s/iter. Total: 0.2985 s/iter. ETA=0:00:47
+[06/02 00:54:49] d2.evaluation.evaluator INFO: Inference done 325/464. Dataloading: 0.0032 s/iter. Inference: 0.0987 s/iter. Eval: 0.1945 s/iter. Total: 0.2964 s/iter. ETA=0:00:41
+[06/02 00:54:55] d2.evaluation.evaluator INFO: Inference done 338/464. Dataloading: 0.0032 s/iter. Inference: 0.0979 s/iter. Eval: 0.2005 s/iter. Total: 0.3016 s/iter. ETA=0:00:37
+[06/02 00:55:00] d2.evaluation.evaluator INFO: Inference done 358/464. Dataloading: 0.0032 s/iter. Inference: 0.0972 s/iter. Eval: 0.1988 s/iter. Total: 0.2993 s/iter. ETA=0:00:31
+[06/02 00:55:05] d2.evaluation.evaluator INFO: Inference done 369/464. Dataloading: 0.0032 s/iter. Inference: 0.0970 s/iter. Eval: 0.2042 s/iter. Total: 0.3045 s/iter. ETA=0:00:28
+[06/02 00:55:11] d2.evaluation.evaluator INFO: Inference done 381/464. Dataloading: 0.0032 s/iter. Inference: 0.0970 s/iter. Eval: 0.2081 s/iter. Total: 0.3084 s/iter. ETA=0:00:25
+[06/02 00:55:16] d2.evaluation.evaluator INFO: Inference done 391/464. Dataloading: 0.0032 s/iter. Inference: 0.0969 s/iter. Eval: 0.2133 s/iter. Total: 0.3134 s/iter. ETA=0:00:22
+[06/02 00:55:22] d2.evaluation.evaluator INFO: Inference done 402/464. Dataloading: 0.0032 s/iter. Inference: 0.0967 s/iter. Eval: 0.2200 s/iter. Total: 0.3199 s/iter. ETA=0:00:19
+[06/02 00:55:27] d2.evaluation.evaluator INFO: Inference done 422/464. Dataloading: 0.0032 s/iter. Inference: 0.0975 s/iter. Eval: 0.2161 s/iter. Total: 0.3169 s/iter. ETA=0:00:13
+[06/02 00:55:32] d2.evaluation.evaluator INFO: Inference done 443/464. Dataloading: 0.0032 s/iter. Inference: 0.0981 s/iter. Eval: 0.2119 s/iter. Total: 0.3131 s/iter. ETA=0:00:06
+[06/02 00:55:37] d2.evaluation.evaluator INFO: Inference done 456/464. Dataloading: 0.0032 s/iter. Inference: 0.0980 s/iter. Eval: 0.2140 s/iter. Total: 0.3153 s/iter. ETA=0:00:02
+[06/02 00:55:40] d2.evaluation.evaluator INFO: Total inference time: 0:02:25.311021 (0.316582 s / iter per device, on 2 devices)
+[06/02 00:55:40] d2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:44 (0.098037 s / iter per device, on 2 devices)
+[06/02 00:57:55] d2.evaluation.coco_evaluation INFO: Preparing results for COCO format ...
+[06/02 00:57:55] d2.evaluation.coco_evaluation INFO: Saving results to output/maskrcnn/swapaug7size+anchorfull50/inference/coco_instances_results.json
+[06/02 00:57:55] d2.evaluation.coco_evaluation INFO: Evaluating predictions with unofficial COCO API...
+[06/02 00:57:55] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *bbox*
+[06/02 00:57:56] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.58 seconds.
+[06/02 00:57:56] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/02 00:57:56] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.08 seconds.
+[06/02 00:57:56] d2.evaluation.coco_evaluation INFO: Evaluation results for bbox: 
+|   AP   |  AP50  |  AP75  |  APs   |  APm   |  APl   |
+|:------:|:------:|:------:|:------:|:------:|:------:|
+| 56.502 | 81.790 | 63.726 | 25.338 | 67.837 | 68.099 |
+[06/02 00:57:56] d2.evaluation.coco_evaluation INFO: Per-category bbox AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 21.131 | drone-body   | 49.929 | arm                | 40.902 |
+| guard               | 60.850 | DNDN-concept | 82.338 | landing gear       | 23.838 |
+| horstab             | 32.926 | verstab      | 44.600 | boom               | 46.572 |
+| wing                | 64.037 | fuselage     | 47.427 | Fixed-wing-concept | 69.922 |
+| Shahed              | 70.467 | camera       | 28.698 | DJI-Mavic-Pro      | 77.290 |
+| DJI-Matrice-600-Pro | 81.384 | DJI-S900     | 84.593 | DJI-Spark          | 65.936 |
+| U842-Sport-Racing   | 80.694 |              |        |                    |        |
+[06/02 00:57:56] d2.evaluation.fast_eval_api INFO: Evaluate annotation type *segm*
+[06/02 00:57:57] d2.evaluation.fast_eval_api INFO: COCOeval_opt.evaluate() finished in 0.65 seconds.
+[06/02 00:57:57] d2.evaluation.fast_eval_api INFO: Accumulating evaluation results...
+[06/02 00:57:57] d2.evaluation.fast_eval_api INFO: COCOeval_opt.accumulate() finished in 0.08 seconds.
+[06/02 00:57:57] d2.evaluation.coco_evaluation INFO: Evaluation results for segm: 
+|   AP   |  AP50  |  AP75  |  APs  |  APm   |  APl   |
+|:------:|:------:|:------:|:-----:|:------:|:------:|
+| 27.277 | 64.559 | 22.526 | 9.094 | 35.715 | 54.277 |
+[06/02 00:57:57] d2.evaluation.coco_evaluation INFO: Per-category segm AP: 
+| category            | AP     | category     | AP     | category           | AP     |
+|:--------------------|:-------|:-------------|:-------|:-------------------|:-------|
+| rotor-stump         | 14.510 | drone-body   | 35.873 | arm                | 5.661  |
+| guard               | 18.407 | DNDN-concept | 68.065 | landing gear       | 3.676  |
+| horstab             | 17.790 | verstab      | 19.156 | boom               | 29.489 |
+| wing                | 44.765 | fuselage     | 14.303 | Fixed-wing-concept | 38.928 |
+| Shahed              | 60.862 | camera       | 23.950 | DJI-Mavic-Pro      | 27.091 |
+| DJI-Matrice-600-Pro | 8.047  | DJI-S900     | 13.144 | DJI-Spark          | 48.796 |
+| U842-Sport-Racing   | 25.747 |              |        |                    |        |
+[06/02 00:57:57] d2.engine.defaults INFO: Evaluation results for drone_val_polygons_clean in csv format:
+[06/02 00:57:57] d2.evaluation.testing INFO: copypaste: Task: bbox
+[06/02 00:57:57] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/02 00:57:57] d2.evaluation.testing INFO: copypaste: 56.5019,81.7900,63.7258,25.3383,67.8371,68.0987
+[06/02 00:57:57] d2.evaluation.testing INFO: copypaste: Task: segm
+[06/02 00:57:57] d2.evaluation.testing INFO: copypaste: AP,AP50,AP75,APs,APm,APl
+[06/02 00:57:57] d2.evaluation.testing INFO: copypaste: 27.2768,64.5587,22.5264,9.0941,35.7154,54.2772
+[06/02 00:57:58] d2.checkpoint.detection_checkpoint INFO: [DetectionCheckpointer] Loading from output/maskrcnn/swapaug7size+anchorfull50/model_final.pth ...
